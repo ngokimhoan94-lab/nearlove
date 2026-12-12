@@ -1,0 +1,3 @@
+BẢN PHÁT HÀNH THỬ NGHIỆM
+Upload các file web ở thư mục này vào thư mục gốc repo nearlove, không upload file hướng dẫn. Giữ nguyên SQL 10.5.0 đã chạy. Kiểm tra đăng nhập, quyền truy cập giữa hai tài khoản, vị trí, báo cáo, video, nhóm, cài PWA trên Android/iOS. Chính sách là dự thảo; chưa có chức năng xóa tài khoản hoặc thông báo nền. Không quảng bá rộng trước khi xử lý các điểm này. Theo dõi Usage Supabase, giữ gói Free.
+Nội dung quảng bá: NearLove – Hạnh phúc ở ngay quanh bạn. Tìm bạn mới, trò chuyện và chia sẻ khoảnh khắc. Mời bạn trải nghiệm bản thử nghiệm miễn phí dành cho người từ 18 tuổi: https://ngokimhoan94-lab.github.io/nearlove/
