@@ -27,9 +27,9 @@ jobs:
               url=row.findtext('link','').strip()
               title=' '.join(row.findtext('title','').split())
               source=row.findtext('source','')
-              if source not in ['Thanh NiÃªn','BÃ¡o Háº£i PhÃ²ng','BÃ¡o Tiá»n Phong','BÃ¡o DÃ¢n trÃ­','BÃ¡o Tuá»•i Tráº»','Laodong.vn','VnExpress','VietnamPlus','BÃ¡o NhÃ¢n DÃ¢n','VTV.vn','Tuá»•i Tráº» Online','BÃ¡o Tin tá»©c vÃ  DÃ¢n tá»™c','Vietnamnet']: continue
+              if source not in ['Thanh Ni\xean','B\xe1o H\u1ea3i Ph\xf2ng','B\xe1o Ti\u1ec1n Phong','B\xe1o D\xe2n tr\xed','B\xe1o Tu\u1ed5i Tr\u1ebb','Laodong.vn','VnExpress','VietnamPlus','B\xe1o Nh\xe2n D\xe2n','VTV.vn','Tu\u1ed5i Tr\u1ebb Online','B\xe1o Tin t\u1ee9c v\xe0 D\xe2n t\u1ed9c','Vietnamnet']: continue
               title=title.removesuffix(' - '+source)
-              if not url.startswith('https://news.google.com/rss/articles/') or ('háº£i phÃ²ng' not in title.lower() and source!='BÃ¡o Háº£i PhÃ²ng'): continue
+              if not url.startswith('https://news.google.com/rss/articles/') or ('h\u1ea3i ph\xf2ng' not in title.lower() and source!='B\xe1o H\u1ea3i Ph\xf2ng'): continue
               if any(v['title']==title for v in items.values()): continue
               try: date=parsedate_to_datetime(row.findtext('pubDate')).astimezone(timezone.utc).isoformat()
               except Exception: continue
