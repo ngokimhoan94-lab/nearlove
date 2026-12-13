@@ -1,0 +1,51 @@
+name: Hai Phong RSS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency: haiphong-rss
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read official city headlines
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          from datetime import timezone
+          with urllib.request.urlopen('https://haiphong.gov.vn/rss',timeout=30) as response:
+              assert urllib.parse.urlsplit(response.url).netloc=='haiphong.gov.vn'
+              data=response.read(3000000)
+          items={}
+          for row in ET.fromstring(data).findall('channel/item'):
+              url=row.findtext('link','').strip()
+              title=' '.join(row.findtext('title','').split())
+              if not title or not url.startswith('https://haiphong.gov.vn/'): continue
+              try: date=parsedate_to_datetime(row.findtext('pubDate')).astimezone(timezone.utc).isoformat()
+              except Exception: continue
+              items[url]=dict(title=title[:320],date=date,url=url)
+          if not items: raise ValueError('No valid RSS entries')
+          with open('hp.json','w') as out:
+              json.dump(sorted(items.values(),key=lambda x:x['date'],reverse=True)[:40],out,ensure_ascii=False,indent=1)
+          PY
+      - name: Publish data only
+        run: |
+          mv hp.json "$RUNNER_TEMP/hp.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/hp-data; then
+            git fetch origin hp-data
+            git switch -c hp-data FETCH_HEAD
+          else
+            git switch --orphan hp-data
+          fi
+          mv "$RUNNER_TEMP/hp.json" hp.json
+          git add hp.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh city headlines"
+          git push origin HEAD:hp-data
