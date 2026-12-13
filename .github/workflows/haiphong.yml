@@ -11,16 +11,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Read official city headlines
         run: |
+          curl --fail --compressed --max-time 40 --retry 2 https://haiphong.gov.vn/rss.xml -o "$RUNNER_TEMP/city.xml"
           python3 - <<'PY'
           import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
           from email.utils import parsedate_to_datetime
           from datetime import timezone
-          with urllib.request.urlopen('https://haiphong.gov.vn/rss',timeout=30) as response:
-              assert urllib.parse.urlsplit(response.url).netloc=='haiphong.gov.vn'
-              data=response.read(3000000)
+          import os
+          data=open(os.environ['RUNNER_TEMP']+'/city.xml','rb').read(3000000)
+          if b'<rss' not in data: raise ValueError('Expected XML RSS, received '+str(len(data))+' bytes')
           items={}
           for row in ET.fromstring(data).findall('channel/item'):
               url=row.findtext('link','').strip()
