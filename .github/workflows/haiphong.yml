@@ -12,9 +12,9 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v5
-      - name: Read official city headlines
+      - name: Read local news links
         run: |
-          curl --fail --compressed --max-time 40 --retry 2 https://haiphong.gov.vn/rss.xml -o "$RUNNER_TEMP/city.xml"
+          curl --fail --compressed --max-time 40 --retry 2 'https://news.google.com/rss/search?q=H%E1%BA%A3i%20Ph%C3%B2ng%20when%3A7d&hl=vi&gl=VN&ceid=VN:vi' -o "$RUNNER_TEMP/city.xml"
           python3 - <<'PY'
           import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
           from email.utils import parsedate_to_datetime
@@ -26,10 +26,14 @@ jobs:
           for row in ET.fromstring(data).findall('channel/item'):
               url=row.findtext('link','').strip()
               title=' '.join(row.findtext('title','').split())
-              if not title or not url.startswith('https://haiphong.gov.vn/'): continue
+              source=row.findtext('source','')
+              if source not in ['Thanh NiÃªn','BÃ¡o Háº£i PhÃ²ng','BÃ¡o Tiá»n Phong','BÃ¡o DÃ¢n trÃ­','BÃ¡o Tuá»•i Tráº»','Laodong.vn','VnExpress','VietnamPlus','BÃ¡o NhÃ¢n DÃ¢n','VTV.vn','Tuá»•i Tráº» Online','BÃ¡o Tin tá»©c vÃ  DÃ¢n tá»™c','Vietnamnet']: continue
+              title=title.removesuffix(' - '+source)
+              if not url.startswith('https://news.google.com/rss/articles/') or ('háº£i phÃ²ng' not in title.lower() and source!='BÃ¡o Háº£i PhÃ²ng'): continue
+              if any(v['title']==title for v in items.values()): continue
               try: date=parsedate_to_datetime(row.findtext('pubDate')).astimezone(timezone.utc).isoformat()
               except Exception: continue
-              items[url]=dict(title=title[:320],date=date,url=url)
+              items[url]=dict(source=source,title=title[:320],date=date,url=url)
           if not items: raise ValueError('No valid RSS entries')
           with open('hp.json','w') as out:
               json.dump(sorted(items.values(),key=lambda x:x['date'],reverse=True)[:40],out,ensure_ascii=False,indent=1)
