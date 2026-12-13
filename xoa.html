@@ -1,0 +1,118 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px system-ui;background:#fffaf5;color:#302823;max-width:720px;margin:auto;padding:24px;line-height:1.6}h1,h2,a{color:#9a3412}a.cta{display:inline-block;background:#c2410c;color:white;padding:12px 24px;border-radius:14px;text-decoration:none}img{max-width:100%}</style><title>NearLove – Xóa tài khoản</title>
+<main><a href="index.html">← NearLove · 11.0.0</a>
+<h1>Xóa tài khoản NearLove</h1>
+<p>Việc xóa là vĩnh viễn. Ảnh và video có thể bị xóa trước khi tài khoản được đóng. Hồ sơ, vị trí, tin nhắn liên quan và tệp của bạn sẽ bị xóa. Người nhận có thể đã lưu bản sao bên ngoài NearLove.</p><p id="state" tabindex="-1" style="padding:14px;border:2px solid #9a3412;border-radius:12px;overflow-wrap:anywhere;background:white;font-weight:bold" role="status">Đang kiểm tra phiên đăng nhập…</p>
+<a id="login" href="index.html" hidden>Đăng nhập rồi quay lại trang này</a>
+<form hidden autocomplete="off">
+<p><label>Mật khẩu NearLove<input type="password" id="pass" autocomplete="current-password" style="width:100%;box-sizing:border-box;font:inherit;padding:10px"></label></p><p><button type="button" value="check" style="font:inherit;padding:14px;background:#17594b;color:white;border:0;border-radius:12px">Kiểm tra an toàn · Không xóa</button></p><p id="feedback" role="status" tabindex="-1" style="background:#e2f6ec;color:#104637;padding:12px;font-weight:600;overflow-wrap:anywhere;border-radius:10px">Nhập mật khẩu NearLove rồi nhấn nút xanh. Không cần tích ô xóa.</p><hr><label><input required type="checkbox"> Tôi muốn xóa tài khoản trên và dữ liệu liên quan. Sau khi xóa, tôi sẽ không thể khôi phục tài khoản.</label>
+<p><button value="erase" style="font:inherit;padding:14px;border:none;background:#a32016;color:white;border-radius:12px">Xóa vĩnh viễn</button></p>
+<p>Hoặc gửi yêu cầu thủ công (không cần nhập mật khẩu)</p>
+<p><button value="request" style="background:#9a3412;color:white;border:none;border-radius:12px;padding:14px;font:inherit">Gửi yêu cầu xóa</button></p></form>
+<section style="border-top:1px solid #decabc;margin-top:28px;overflow-wrap:anywhere">
+<h2>Không đăng nhập được?</h2>
+<p>Dùng email đã đăng ký gửi yêu cầu đến <a href="mailto:ngokimhoan94@gmail.com?subject=NearLove%20-%20Xoa%20tai%20khoan">ngokimhoan94@gmail.com</a> với tiêu đề “NearLove – Xóa tài khoản”. Không gửi mật khẩu hay mã OTP.</p>
+<p>Chủ ứng dụng xác minh quyền sở hữu và xử lý yêu cầu thủ công trong 24 giờ làm việc sau khi xác minh. Nếu bạn quản lý nhóm có thành viên khác, hãy liên hệ để xử lý quyền sở hữu nhóm trước.</p></section>
+<a href="chinh-sach.html#xoa">Chính sách quyền riêng tư</a></main>
+<script type="module">
+import {createClient} from './supabase.mjs';const s=createClient('https://lletzvzveneccghbeynr.supabase.co','sb_publishable_ppbuYXBZk73xY20klnYVZw_rQimThl1');
+const form=document.querySelector('form'), status=document.querySelector('#state');
+const {data:{user}}=await s.auth.getUser();
+if(!user){
+ status.textContent='Đăng nhập để xóa trong ứng dụng hoặc dùng email bên dưới.';
+ document.querySelector('#login').hidden=false;
+}else{
+ status.textContent='Tài khoản của bạn · '+(user.email||user.id);
+ form.hidden=false;
+ const green=form.querySelector('[value=check]');
+ const feedback=document.querySelector('#feedback');
+ green.onclick=()=>runAction('check');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(['request','erase'].includes(e.submitter?.value))runAction(e.submitter.value);
+ };
+ async function runAction(action){
+  const check=action==='check';
+  const pass=document.querySelector('#pass');
+  const buttons=[...form.querySelectorAll('button')];
+  if(green.disabled)return;
+  if(check){
+   pass.blur();
+   green.textContent='Đang kiểm tra…';
+  }else feedback.hidden=true;
+  buttons.forEach(b=>b.disabled=true);
+  let submitted=false;
+  const show=text=>{
+   if(check){
+    feedback.hidden=false;
+    feedback.textContent=text;
+    feedback.focus({preventScroll:true});
+    feedback.scrollIntoView({block:'center'});
+    return;
+   }
+   status.textContent=text;
+   status.focus({preventScroll:true});
+   status.scrollIntoView({block:'center'});
+  };
+  let timeout;
+  const limit=promise=>Promise.race([promise,new Promise((_,reject)=>{
+   clearTimeout(timeout);timeout=setTimeout(()=>reject(Error('timeout')),check?12000:30000);
+  })]);
+  try{
+   if(action==='request'){
+    pass.value='';
+    const {data,error}=await s.rpc('nl_request_deletion',{expected_uid:user.id});
+    if(error||!data)throw Error();
+    show('Đã ghi nhận yêu cầu. Tài khoản đang chờ xử lý thủ công.');
+    form.hidden=true;
+    return;
+   }
+   if(!pass.value){show('Hãy nhập mật khẩu NearLove.');return;}
+   if(!check&&!confirm('Xóa vĩnh viễn tài khoản '+user.email+' và dữ liệu liên quan? Không thể hoàn tác.'))return;
+   show('Đang xác minh…');
+   const auth=await limit(s.auth.signInWithPassword({email:user.email,password:pass.value}));
+   pass.value='';
+   if(auth.error||auth.data.user?.id!==user.id||!auth.data.session){
+    show('Không thể xác minh. Hãy kiểm tra mật khẩu và kết nối.');return;
+   }
+   submitted=!check;
+   show('Đang chờ máy chủ xác nhận. Đừng đóng ứng dụng.');
+   const res=await limit(s.functions.invoke('delete-account',{headers:{Authorization:'Bearer '+auth.data.session.access_token},body:{action:check?'check':'erase',expected_uid:user.id,confirm:check?'CHECK':'DELETE'}}));
+   const code=res.error?.context?.status;
+   const info=res.data??await res.error?.context?.json?.().catch(()=>null);
+   if(info?.reason){
+    const detail=String(info.reason).replace(/[^A-Z0-9_]/g,'').slice(0,50);
+    const note=({LAST_ADMIN:'Cần có quản trị viên thay thế trước khi xóa.',SHARED_GROUP:'Liên hệ hỗ trợ để chuyển quyền quản lý nhóm.',PASSWORD_RECENCY:'Hãy xác thực lại bằng mật khẩu.',EMAIL:'Hãy xác nhận địa chỉ email.',MFA:'Cần xác minh hai bước.',DISABLED:'Vui lòng gửi yêu cầu thủ công.',SESSION:'Hãy đăng nhập lại.',READY:'Đã qua kiểm tra ban đầu. Chưa xóa dữ liệu.'})[detail]||'Liên hệ hỗ trợ kèm mã này.';
+    if(check){show('Kiểm tra không xóa · '+detail+' · '+note);return;}
+    if(info.state!=='deleted'){show('Chưa xác nhận xóa · '+detail+' · '+note);return;}
+   }
+   if(check){show('Kiểm tra không xóa · '+(code?'HTTP '+code:'Cần cập nhật hàm delete-account.'));return;}
+   if(code===401||code===403){show('Máy chủ từ chối xác thực (HTTP '+code+'). Kiểm tra Invocations của delete-account.');return;}
+   if(res.data?.state==='blocked'){
+    show('Chưa xác nhận được kết quả (blocked). Có thể do quyền quản trị, nhóm, tệp hoặc lỗi máy chủ. Kiểm tra Supabase trước khi thử lại.');
+    return;
+   }
+   if(res.data?.state==='disabled'||res.error?.context?.status===404){
+    show('Máy chủ chưa bật xóa tự động. Bạn có thể gửi yêu cầu thủ công nếu đã cấu hình.');return;
+   }
+   if(['reauth','invalid'].includes(res.data?.state)){show('Cần xác minh lại tài khoản.');return;}
+   if(res.error||res.data?.state!=='deleted')throw Error();
+   form.hidden=true;
+   show('Đã xóa tài khoản NearLove.');
+   try{
+    for(const prefix of ['nlGeoConsent:','nlGeoFilters:','nl11-ping:','nl11-show:','nl11-read:'])localStorage.removeItem(prefix+user.id);
+    await s.auth.signOut({scope:'local'});
+   }finally{localStorage.removeItem('sb-lletzvzveneccghbeynr-auth-token');}
+  }catch{
+   if(check){show('Không kiểm tra được kết nối hoặc máy chủ phản hồi quá chậm. Không có lệnh xóa nào được gửi.');return;}
+   if(submitted&&!form.hidden)form.hidden=true;
+   if(status.textContent!=='Đã xóa tài khoản NearLove.')show(submitted?'Chưa xác nhận được kết quả. Một số tệp có thể đã bị xóa. Hãy kiểm tra lại tài khoản trước khi thử lại.':'Không xác nhận được yêu cầu. Kiểm tra kết nối hoặc cấu hình máy chủ.');
+  }finally{
+   green.textContent='Kiểm tra an toàn · Không xóa';
+   clearTimeout(timeout);
+   pass.value='';
+   buttons.forEach(b=>b.disabled=false);
+   if(submitted&&!form.hidden)form.querySelector('[type=checkbox]').checked=false;
+  }
+ };
+}
+</script></html>
