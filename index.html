@@ -177,10 +177,15 @@ main:has(#auth:not([hidden])) header{justify-content:center;padding-bottom:22px}
 .onlinePeople img{width:100%;height:100%;object-fit:cover}
 .onlinePeople strong{display:block;padding:12px;overflow-wrap:anywhere}
 .onlinePeople strong:before{content:"● ";color:#159562}
+.loveFlash{position:fixed;z-index:9999;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;max-width:85vw}
+.loveFlash b{display:block;color:#ef3159;font:120px/1 sans-serif;text-shadow:0 4px 24px #7b142d66;-webkit-text-stroke:4px white}
+.loveFlash span{display:block;padding:9px 18px;border-radius:28px;background:#58172cee;color:white;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.loveFlash b{animation:loveBeat .88s ease both}@keyframes loveBeat{0%{transform:scale(.24) rotate(-14deg)}34%{transform:scale(1.25) rotate(7deg)}57%{transform:scale(.93)}75%{transform:scale(1.06)}100%{transform:translateY(-22px);opacity:0}}}
+#localStatus:not(:empty){padding:14px;border-radius:16px;background:var(--soft)}
 </style><dialog id="geoAsk" aria-labelledby="geoTitle"><form method="dialog">
 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22S4 15 4 9a8 8 0 1 1 16 0c0 6-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>
 <h2 id="geoTitle">Tìm người ở gần bạn</h2><p>Khi ứng dụng đang mở, NearLove gửi vị trí gần đúng lên máy chủ để tìm người trong bán kính bạn chọn. Bạn có thể tắt chia sẻ trong Quanh đây.</p>
-<button value="yes">Cho phép chia sẻ vị trí</button><button class="later" value="no" autofocus>Để sau</button></form></dialog><main><header class="premiumBrand"><img class="premiumMark" width="48" height="48" alt="" src="icon-192.png"><div><h1>NearLove</h1><small>Kết nối chân thành · 12.1.3</small></div></header><section id="auth"><h2>Chào bạn</h2><small>NearLove · Thử nghiệm nội bộ</small>
+<button value="yes">Cho phép chia sẻ vị trí</button><button class="later" value="no" autofocus>Để sau</button></form></dialog><main><header class="premiumBrand"><img class="premiumMark" width="48" height="48" alt="" src="icon-192.png"><div><h1>NearLove</h1><small>Kết nối chân thành · 12.1.4</small></div></header><section id="auth"><h2>Chào bạn</h2><small>NearLove · Thử nghiệm nội bộ</small>
 <button type="button" hidden id="googleLogin" style="background:white;color:#242424;border:1px solid #ccc;box-shadow:none"><svg width="19" height="19" style="vertical-align:middle;margin-right:9px" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.74 3.27-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#fbbc05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9z"/><path fill="#ea4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.56 10.56 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36z"/></svg>Tiếp tục với Google</button><p hidden role="status" id="googleStatus" style="padding:12px;background:var(--soft);color:var(--ink);border-radius:12px;line-height:1.5"></p><button type="button" id="facebookLogin" hidden style="background:#1464dc;color:white">Tiếp tục với Facebook</button><p hidden id="orEmail" style="text-align:center;font-size:14px">hoặc dùng email</p><input id="email" autocomplete="username" aria-label="Email" required type="email" placeholder="Email"><input id="password" autocomplete="current-password" aria-label="Mật khẩu" type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)"><button id="login">Đăng nhập</button><button hidden style="display:none" id="signup">Đăng ký</button><div id="mailHelp" hidden role="status" style="background:var(--soft);color:var(--ink);padding:14px;border-radius:14px;margin-top:12px;line-height:1.55"><b id="mailTitle"></b><p id="mailText"></p><button type="button" id="sendAgain">Gửi lại thư xác nhận</button></div><p><a href="./gioi-thieu.html">Giới thiệu và cài đặt</a> · <a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p></section><section id="onboard" hidden><h2>Hoàn thiện hồ sơ</h2>
 <div id="trialBox" hidden><details class="brief"><summary>Quyền riêng tư và điều khoản</summary>
 <p>NearLove dùng hồ sơ để kết nối bạn với người khác. Nhật ký bảo mật lưu IP và mã tài khoản ít nhất 2 năm, kể cả khi xóa tài khoản. Máy chủ đặt tại Úc. Vị trí, camera và micrô được hỏi riêng.</p>
@@ -207,7 +212,7 @@ main:has(#auth:not([hidden])) header{justify-content:center;padding-bottom:22px}
 <button id="gCreate">＋ Tạo nhóm riêng</button></div>
 <div class="groupTitle"><h3>Nhóm của bạn</h3><button id="gRefresh">Làm mới</button></div><div id="gList"></div></div>
 <button id="gBack">‹ Danh sách nhóm</button><div id="gStatus" role="status"></div><div id="gRoom"></div>
-</section><section id="messages" data-panel hidden><h2>Bạn bè & Tin nhắn</h2><div id="inbox"><h3>💬 Tin nhắn riêng</h3><p id="inboxStatus">Đang tải danh sách bạn bè…</p><input id="nlSearch" placeholder="Tìm bạn bè theo tên"><label class="nl45filter"><input type="checkbox" id="nl45unread"> Chỉ tin chưa đọc</label><button type="button" id="nl45refresh">Làm mới tin nhắn</button><div id="inboxList"></div></div><h3>Bạn bè và lời mời</h3><p id="friendNotice" role="status"></p><button id="refreshFriends">Cập nhật danh sách</button><div id="friendList"></div></section><section id="profile" data-panel hidden><div id="preview">♥</div><h2 id="myTitle">Hồ sơ của bạn</h2><div id="prefs"><h3>Cài đặt</h3><details name="prefs" id="prefEdit"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L17 4l3 3L8 19l-5 1z M14 7l3 3"/></svg>Chỉnh sửa hồ sơ</summary><label>Ảnh đại diện (JPG, PNG, WebP; tối đa 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input id="removePhoto" type="checkbox"> Xóa ảnh hiện tại</label><input id="name" maxlength="40" placeholder="Tên hiển thị"><label>Ngày sinh</label><input id="birth" type="date"><label>Giới tính</label><select id="gender"><option value="">Không chia sẻ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><input id="interests" maxlength="150" placeholder="Sở thích"><textarea id="bio" maxlength="500" placeholder="Giới thiệu bản thân"></textarea><label><input id="visible" type="checkbox"> Công khai tên, tuổi, ảnh và thông tin trên cho thành viên đủ 18 tuổi</label><button id="save">Lưu hồ sơ</button><small>Hãy kiểm tra kỹ thông tin và ảnh trước khi bật hiển thị hồ sơ.</small></details><details name="prefs" id="prefPrivate"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3 M12 14v3"/></svg>Quyền riêng tư</summary></details><details name="prefs" id="prefAlerts"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"/></svg>Thông báo</summary></details><details name="prefs" id="prefLook"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Giao diện</summary></details><details name="prefs" id="prefAccount"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5"/></svg>Tài khoản và an toàn</summary><p style="font-size:13px"><a href="./gioi-thieu.html">Giới thiệu · Cài ứng dụng</a><a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p><a href="./xoa.html">Xóa tài khoản và dữ liệu</a><p><a href="an-toan.html">An toàn và báo cáo vi phạm</a></p><button id="logout">Đăng xuất</button></details></div><h3>Album ảnh · Tối đa 5 ảnh</h3><small>Khi hồ sơ hiển thị, chỉ bạn bè đã kết nối và không bị chặn mới có thể mở album. Ảnh đại diện được hiển thị riêng.</small><input id="albumInput" type="file" multiple accept="image/jpeg,image/png,image/webp"><button id="addAlbum">Thêm ảnh vào album</button><div id="albumGrid" class="albumGrid"></div><p id="albumStatus" role="status"></p></section><nav><button data-tab="near"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg></span>Quanh đây</button><button data-tab="rooms"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 11h6"/></svg></span>Nhóm bạn</button><button data-tab="discover"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.5c0 4-8.8 10-8.8 10s-8.8-6-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>Ghép đôi</button><button data-tab="messages"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></span><span id="friendBadge" hidden></span>Tin nhắn</button><button data-tab="profile"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>Cá nhân</button></nav></div><p id="status" role="status"></p></main><dialog id="person"><h2>Hồ sơ thành viên</h2><div id="publicInfo"></div><form method="dialog"><button>Đóng</button></form></dialog><dialog id="photoFull"><img id="fullImage" alt="Ảnh phóng lớn"><form method="dialog"><button>Đóng ảnh</button></form></dialog><dialog id="privateChat"><header class="nlChatHeader"><button id="privateClose" aria-label="Quay lại"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h3 id="privateName"></h3><div id="privateCallButtons"><button id="nlSafety" type="button" aria-label="An toàn" title="An toàn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button id="voiceCall" aria-label="Gọi thoại" title="Gọi thoại"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg><span>Gọi thoại</span></button><button id="videoCall" aria-label="Gọi video" title="Gọi video"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Gọi video</span></button></div></header><div id="privateLog" style="height:48dvh;overflow:auto" role="log"></div><p id="privateStatus" role="status"></p><div id="voicePanel" hidden><span id="voiceTime">00:00</span><audio id="voicePreview" controls hidden></audio><button id="voiceStop" type="button">Dừng</button><button id="voiceCancel" type="button">Hủy</button><button id="voiceSend" type="button" hidden>Gửi</button></div><div id="nlTyping"></div><div id="nlReplyBar" hidden></div><div id="nlTools"><button type="button" id="nlEmoji">☺ Emoji</button></div><form id="privateForm"><button type="button" id="pmPhoto" aria-label="Gửi ảnh"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 5"/></svg></button><input type="file" id="pmFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="pmMic" aria-label="Ghi âm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button><input id="privateText" maxlength="5000" required placeholder="Nhập tin nhắn"><button aria-label="Gửi tin nhắn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z M22 2 11 13"/></svg></button></form></dialog><dialog id="pmViewer"><button type="button" id="pmViewerClose">Đóng ảnh ✕</button><img id="pmFullImage" alt="Ảnh tin nhắn"></dialog><dialog id="callDialog" aria-label="Cuộc gọi NearLove"><div id="callVersion">12.1.3</div><video id="remoteVideo" autoplay playsinline></video><div id="callIdentity"><div id="callAvatar"></div><h2 id="callPerson">Bạn bè</h2><div id="callTitle"></div><p id="callStatus" role="status"></p><div id="callClock" hidden></div></div><video id="localVideo" autoplay playsinline muted></video><div id="callButtons"><button id="answerCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg></span><small>Nghe máy</small></button><button id="declineCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Từ chối</small></button><button id="micCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><small>Tắt micro</small></button><button id="camCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><small>Tắt camera</small></button><button id="endCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Kết thúc</small></button></div></dialog><script type="module">
+</section><section id="messages" data-panel hidden><h2>Bạn bè & Tin nhắn</h2><div id="inbox"><h3>💬 Tin nhắn riêng</h3><p id="inboxStatus">Đang tải danh sách bạn bè…</p><input id="nlSearch" placeholder="Tìm bạn bè theo tên"><label class="nl45filter"><input type="checkbox" id="nl45unread"> Chỉ tin chưa đọc</label><button type="button" id="nl45refresh">Làm mới tin nhắn</button><div id="inboxList"></div></div><h3>Bạn bè và lời mời</h3><p id="friendNotice" role="status"></p><button id="refreshFriends">Cập nhật danh sách</button><div id="friendList"></div></section><section id="profile" data-panel hidden><div id="preview">♥</div><h2 id="myTitle">Hồ sơ của bạn</h2><div id="prefs"><h3>Cài đặt</h3><details name="prefs" id="prefEdit"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L17 4l3 3L8 19l-5 1z M14 7l3 3"/></svg>Chỉnh sửa hồ sơ</summary><label>Ảnh đại diện (JPG, PNG, WebP; tối đa 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input id="removePhoto" type="checkbox"> Xóa ảnh hiện tại</label><input id="name" maxlength="40" placeholder="Tên hiển thị"><label>Ngày sinh</label><input id="birth" type="date"><label>Giới tính</label><select id="gender"><option value="">Không chia sẻ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><input id="interests" maxlength="150" placeholder="Sở thích"><textarea id="bio" maxlength="500" placeholder="Giới thiệu bản thân"></textarea><label><input id="visible" type="checkbox"> Công khai tên, tuổi, ảnh và thông tin trên cho thành viên đủ 18 tuổi</label><button id="save">Lưu hồ sơ</button><small>Hãy kiểm tra kỹ thông tin và ảnh trước khi bật hiển thị hồ sơ.</small></details><details name="prefs" id="prefPrivate"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3 M12 14v3"/></svg>Quyền riêng tư</summary></details><details name="prefs" id="prefAlerts"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"/></svg>Thông báo</summary></details><details name="prefs" id="prefLook"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Giao diện</summary></details><details name="prefs" id="prefAccount"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5"/></svg>Tài khoản và an toàn</summary><p style="font-size:13px"><a href="./gioi-thieu.html">Giới thiệu · Cài ứng dụng</a><a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p><a href="./xoa.html">Xóa tài khoản và dữ liệu</a><p><a href="an-toan.html">An toàn và báo cáo vi phạm</a></p><button id="logout">Đăng xuất</button></details></div><h3>Album ảnh · Tối đa 5 ảnh</h3><small>Khi hồ sơ hiển thị, chỉ bạn bè đã kết nối và không bị chặn mới có thể mở album. Ảnh đại diện được hiển thị riêng.</small><input id="albumInput" type="file" multiple accept="image/jpeg,image/png,image/webp"><button id="addAlbum">Thêm ảnh vào album</button><div id="albumGrid" class="albumGrid"></div><p id="albumStatus" role="status"></p></section><nav><button data-tab="near"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg></span>Quanh đây</button><button data-tab="rooms"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 11h6"/></svg></span>Nhóm bạn</button><button data-tab="discover"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.5c0 4-8.8 10-8.8 10s-8.8-6-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>Ghép đôi</button><button data-tab="messages"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></span><span id="friendBadge" hidden></span>Tin nhắn</button><button data-tab="profile"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>Cá nhân</button></nav></div><p id="status" role="status"></p></main><dialog id="person"><h2>Hồ sơ thành viên</h2><div id="publicInfo"></div><form method="dialog"><button>Đóng</button></form></dialog><dialog id="photoFull"><img id="fullImage" alt="Ảnh phóng lớn"><form method="dialog"><button>Đóng ảnh</button></form></dialog><dialog id="privateChat"><header class="nlChatHeader"><button id="privateClose" aria-label="Quay lại"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h3 id="privateName"></h3><div id="privateCallButtons"><button id="nlSafety" type="button" aria-label="An toàn" title="An toàn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button id="voiceCall" aria-label="Gọi thoại" title="Gọi thoại"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg><span>Gọi thoại</span></button><button id="videoCall" aria-label="Gọi video" title="Gọi video"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Gọi video</span></button></div></header><div id="privateLog" style="height:48dvh;overflow:auto" role="log"></div><p id="privateStatus" role="status"></p><div id="voicePanel" hidden><span id="voiceTime">00:00</span><audio id="voicePreview" controls hidden></audio><button id="voiceStop" type="button">Dừng</button><button id="voiceCancel" type="button">Hủy</button><button id="voiceSend" type="button" hidden>Gửi</button></div><div id="nlTyping"></div><div id="nlReplyBar" hidden></div><div id="nlTools"><button type="button" id="nlEmoji">☺ Emoji</button></div><form id="privateForm"><button type="button" id="pmPhoto" aria-label="Gửi ảnh"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 5"/></svg></button><input type="file" id="pmFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="pmMic" aria-label="Ghi âm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button><input id="privateText" maxlength="5000" required placeholder="Nhập tin nhắn"><button aria-label="Gửi tin nhắn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z M22 2 11 13"/></svg></button></form></dialog><dialog id="pmViewer"><button type="button" id="pmViewerClose">Đóng ảnh ✕</button><img id="pmFullImage" alt="Ảnh tin nhắn"></dialog><dialog id="callDialog" aria-label="Cuộc gọi NearLove"><div id="callVersion">12.1.4</div><video id="remoteVideo" autoplay playsinline></video><div id="callIdentity"><div id="callAvatar"></div><h2 id="callPerson">Bạn bè</h2><div id="callTitle"></div><p id="callStatus" role="status"></p><div id="callClock" hidden></div></div><video id="localVideo" autoplay playsinline muted></video><div id="callButtons"><button id="answerCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg></span><small>Nghe máy</small></button><button id="declineCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Từ chối</small></button><button id="micCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><small>Tắt micro</small></button><button id="camCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><small>Tắt camera</small></button><button id="endCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Kết thúc</small></button></div></dialog><script type="module">
 import {s,groups,allowed,createClient,projectUrl,publicKey} from './repository.mjs';const $=id=>document.getElementById(id),msg=t=>$('status').textContent=t;let user;
 let groupId=null,groupEpoch=0,groupRefresh=null;
 function tab(id){if(id==='feed')return;if(id==='messages')loadFriends();if(id==='rooms')openGroups();else resetGroup();document.querySelectorAll('[data-panel]').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id?'page':'false'))}document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>tab(e.dataset.tab));let joining=null;
@@ -520,6 +525,22 @@ function deckPrefs(me){
 function riskText(t){
  return /chuyển (khoản|tiền)|mã otp|nạp tiền|đầu tư|đặt cọc|vay tiền|https?:\/\//iu.test(t||'')
 }
+function loveFlash(demo=false){
+ document.querySelector('.loveFlash')?.remove()
+ const f=el('div','loveFlash');f.setAttribute('role','status')
+ f.append(el('b','','♥'),el('span','',demo?'Thích thử · Thẻ mẫu':'Đã gửi lượt thích'))
+ document.body.append(f);setTimeout(()=>f.remove(),1000)
+}
+function profileHelp(target,quiet=false){
+ target.textContent=quiet?'Bạn đang duyệt kín. Để gửi thích, hãy tắt Duyệt kín và lưu lựa chọn.':'Để sử dụng tính năng này, bạn cần công khai hồ sơ đủ 18 tuổi và lưu lại.'
+ target.append(deckButton(quiet?'Mở Gu kết bạn':'Xem cài đặt hồ sơ',()=>{
+  if(!quiet)tab('profile')
+  const field=$(quiet?'quietMode':'visible')
+  for(let n=field.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true
+  field.scrollIntoView({block:'center'});field.focus({preventScroll:true})
+ },'softAction'))
+ target.scrollIntoView({block:'nearest'})
+}
 function practiceSwipe(){
  const card=el('article','swipePhoto'),pic=el('div','deckPic','♡'),desc=el('div','deckDesc')
  const hint=el('p','', 'Vuốt trái để bỏ qua hoặc vuốt phải để thử ghép đôi.')
@@ -527,6 +548,7 @@ function practiceSwipe(){
  card.append(pic,desc,el('small','deckBadge','CHẾ ĐỘ THỬ'))
  n4status.textContent='Thử thao tác · Không gửi lượt thích thật'
  const simulate=right=>{
+  if(right)loveFlash(true)
   pic.textContent=right?'♥':'↶'
   hint.textContent=right?'Ghép đôi mẫu! Hai người cùng thích nhau.':'Đã bỏ qua thẻ mẫu. Thử vuốt phải nhé!'
  }
@@ -551,7 +573,7 @@ function swipeBind(card,decide){
  }
  card.onpointerup=e=>{
   if(!start||e.pointerId!==start.pointerId)return
-  let delta=e.clientX-start.clientX,ok=Math.abs(delta)>Math.max(76,card.clientWidth*.29)&&Math.abs(delta)>1.4*Math.abs(e.clientY-start.clientY)
+  let delta=e.clientX-start.clientX,ok=Math.abs(delta)>Math.min(96,Math.max(58,card.clientWidth*.23))&&Math.abs(delta)>1.4*Math.abs(e.clientY-start.clientY)
   if(!ok){clear();return}start=null;decide(delta>0);if(!deckBusy)clear()
  }
  card.onpointercancel=card.onlostpointercapture=()=>{if(start)clear()}
@@ -568,7 +590,7 @@ async function n4load(local=false){
  const byId=new Map(meta.map(x=>[x.id,x])),me=byId.get(uid)
  deckPrefs(me)
  const mine=new Set(likes.filter(x=>x.sender_id===uid).map(x=>x.recipient_id)),incoming=new Set(likes.filter(x=>x.recipient_id===uid).map(x=>x.sender_id))
- let ids=meta.filter(x=>x.id!==uid&&!x.quiet&&(mode==='online'||mode==='liked'?mode==='online'||mine.has(x.id):mode==='matches'?mine.has(x.id)&&incoming.has(x.id):!mine.has(x.id))).map(x=>x.id)
+ let ids=meta.filter(x=>x.id!==uid&&!x.quiet&&(local||mode==='online'||(mode==='liked'?mine.has(x.id):mode==='matches'?mine.has(x.id)&&incoming.has(x.id):!mine.has(x.id)))).map(x=>x.id)
  if(mode==='online'&&ids.length){
   const allowed=new Set(ids)
   const seen=await db(s.from('nl_presence').select('user_id,last_seen').gte('last_seen',new Date(Date.now()-120000).toISOString()).order('last_seen',{ascending:false}).limit(500))
@@ -618,7 +640,8 @@ async function n4load(local=false){
   deckBox.append(grid);return
  }
  if(local){
-  n4status.textContent=rows.length?rows.length+' người phù hợp':'Chưa có người phù hợp. Hãy thử tăng bán kính.'
+  n4status.textContent=rows.length?rows.length+' người phù hợp':!ids.length?'Đã định vị. Chưa có hồ sơ khác đang hiển thị với bạn.':'Đã định vị. Chưa có ai đang chia sẻ vị trí phù hợp với bộ lọc. Hãy thử tăng bán kính hoặc tìm theo khu vực.'
+  n4status.scrollIntoView({block:'nearest'})
   for(const x of rows.sort((a,b)=>a.distance_km-b.distance_km)){
    const row=deckButton('',()=>showPerson(x.id)),pic=el('div','pairPortrait')
    paint(pic,x.avatar,(x.display_name||'?')[0])
@@ -651,22 +674,27 @@ async function n4load(local=false){
   if(motion)card.animate([{opacity:.35,transform:'scale(.965)'},{opacity:1,transform:'scale(1)'}],{duration:190})
   async function decide(right){
    if(deckBusy||!live()||queue[0]!==x)return
-   if(right&&(!me||me.quiet||!$('visible').checked)){n4status.textContent='Hãy bật hiển thị hồ sơ và tắt chế độ duyệt kín trước khi thích.';return}
+   if(right&&me?.quiet){profileHelp(n4status,true);return}
    deckBusy=true;btns.querySelectorAll('button').forEach(b=>b.disabled=true)
    try{
+    if(right){
+     card.style.transition='transform .16s';card.style.transform='';card.querySelector('.verdict').hidden=true
+     n4status.textContent='Đang gửi lượt thích…'
+     const put=await s.from('nl_likes').insert({recipient_id:x.id})
+     if(!live())return
+     if(put.error&&put.error.code!=='23505')throw put.error
+     if(!put.error)loveFlash()
+     mine.add(x.id)
+    }
     if(motion){
      const sign=right?1:-1
      card.style.transition='none'
      await card.animate([{transform:card.style.transform||'none',opacity:1},{transform:'translate3d('+sign*(card.clientWidth+90)+'px,12px,0) rotate('+sign*17+'deg)',opacity:0}],{duration:260,easing:'cubic-bezier(.25,.65,.45,1)',fill:'forwards'}).finished
      if(!live())return
-     if(right)n4status.textContent='Đang gửi lượt thích…'
     }
     if(right){
-     const put=await s.from('nl_likes').insert({recipient_id:x.id})
-     if(put.error&&put.error.code!=='23505')throw put.error
-     if(!live())return
-     mine.add(x.id)
-     const back=await db(s.from('nl_likes').select('sender_id').eq('sender_id',x.id).eq('recipient_id',uid))
+     let back=[]
+     try{back=await db(s.from('nl_likes').select('sender_id').eq('sender_id',x.id).eq('recipient_id',uid))}catch{}
      if(!live())return
      if(back.some(b=>b.sender_id===x.id)){
       incoming.add(x.id);queue.shift();deckBox.replaceChildren()
@@ -676,7 +704,8 @@ async function n4load(local=false){
      }
     }else deckSkipped.add(x.id)
     queue.shift();n4status.textContent=right?'Đã thích '+x.display_name:'Đã bỏ qua trong lượt này';draw()
-   }catch(e){if(!live())return;card.getAnimations().forEach(a=>a.cancel());card.style.transform='';card.querySelector('.verdict').hidden=true;n4status.textContent='Chưa xác nhận được. Hãy thử lại.'}
+   }catch(e){if(!live())return;card.getAnimations().forEach(a=>a.cancel());card.style.transform='';card.querySelector('.verdict').hidden=true;if(e.code==='42501'&&!$('visible').checked)profileHelp(n4status)
+   else{n4status.textContent=e.code==='42501'?'Chưa được phép thích hồ sơ này. Kiểm tra hiển thị hồ sơ và chế độ duyệt kín.':'Chưa xác nhận được lượt thích. Hãy thử lại.';n4status.scrollIntoView({block:'nearest'})}}
    finally{deckBusy=false;btns.querySelectorAll('button').forEach(b=>b.disabled=false)}
   }
   swipeBind(card,decide)
@@ -734,7 +763,12 @@ async function geoRefresh(force=false){
    if(!current()||document.hidden)return false
    if(![2,3].includes(e.code))throw e
    $('nlGeoState').textContent='Đang thử lại…'
-   pos=await read(18000,120000)
+   if(isApk&&/NearLoveAndroid14/.test(navigator.userAgent)){
+    const fallback=prompt('NL_APPROX_POSITION')
+    if(fallback==='off')throw {code:5}
+    if(fallback&&fallback.startsWith('{'))pos={coords:JSON.parse(fallback)}
+   }
+   if(!pos)pos=await read(18000,120000)
   }
   if(!current()||document.hidden)return false
   sending=true
@@ -742,18 +776,23 @@ async function geoRefresh(force=false){
   const result=await geoPending
   if(!current())return false
   if(result.error)throw result.error
-  geoReady=true;geoUI();$('geoFeedback').textContent='';return true
+  geoReady=true;geoUI();$('geoFeedback').textContent='Đã cập nhật vị trí gần đúng.';return true
  }catch(e){
   if(!current())return false
   const why=sending?'Chưa gửi được vị trí. Kiểm tra kết nối mạng rồi thử lại.':({
    1:isApk?'Vào Cài đặt → Ứng dụng → NearLove → Quyền → Vị trí và chọn Cho phép khi dùng ứng dụng.':'Hãy cho phép trang NearLove dùng vị trí trong cài đặt trình duyệt hoặc mở bằng Chrome hay Safari.',
    2:'Hãy bật Vị trí trên điện thoại và kiểm tra kết nối Wi-Fi hoặc dữ liệu di động.',
    3:'Tìm vị trí quá lâu. Hãy thử lại ở nơi có tín hiệu tốt hơn.',
-   4:'Trình duyệt này không hỗ trợ định vị.'
+   4:'Trình duyệt này không hỗ trợ định vị.',5:'Dịch vụ Vị trí trên điện thoại đang tắt. Hãy bật Vị trí rồi thử lại.'
   })[e.code]||'Thiết bị chưa cung cấp được vị trí.'
   await geoDisable(true)
   if(user?.id===uid&&!geoEnabled()){
    $('geoFeedback').textContent=why+' Bạn vẫn có thể tìm theo khu vực. '+$('geoFeedback').textContent
+   if(sending&&/hồ sơ công khai/i.test(e.message||''))profileHelp($('geoFeedback'))
+   else if(sending&&/khóa/i.test(e.message||''))$('geoFeedback').textContent='Tài khoản đang bị hạn chế liên lạc.'
+   else if(!sending&&isApk&&/NearLoveAndroid14/.test(navigator.userAgent)){
+    $('geoFeedback').append(deckButton(e.code===1?'Mở quyền ứng dụng':'Mở cài đặt vị trí',()=>prompt(e.code===1?'NL_APP_SETTINGS':'NL_GPS_SETTINGS'),'softAction'))
+   }
    $('nl4find').textContent='Thử lại vị trí'
   }
   return false
@@ -772,7 +811,7 @@ async function geoEnable(find=false){
   if(d.returnValue!=='yes'||uid!==user?.id){geoUI();return}
   localStorage.setItem(geoKey(uid),'yes');geoLast=0;geoUI()
  }
- const ready=await geoRefresh(true)
+ const ready=geoReady&&Date.now()-geoLast<30000&&!geoBusy||await geoRefresh(true)
  if(ready&&find&&user?.id===uid&&!$('near').hidden&&geoEnabled())await n4load(true)
 }
 const geoSetting=document.createElement('button');$('prefPrivate').append(geoSetting);geoSetting.onclick=()=>geoEnabled()?geoDisable():geoEnable();
