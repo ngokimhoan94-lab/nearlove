@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px system-ui;background:#fffaf5;color:#302823;max-width:720px;margin:auto;padding:24px;line-height:1.6}h1,h2,a{color:#9a3412}a.cta{display:inline-block;background:#c2410c;color:white;padding:12px 24px;border-radius:14px;text-decoration:none}img{max-width:100%}</style><title>NearLove – Xóa tài khoản</title>
-<main><a href="index.html">← NearLove · 11.0.0</a>
+<main><a href="index.html">← NearLove</a>
 <h1>Xóa tài khoản NearLove</h1>
 <p>Việc xóa là vĩnh viễn. <strong>Nhật ký bảo mật có thể vẫn chứa địa chỉ IP và mã tài khoản của bạn sau khi xóa.</strong> <a href="chinh-sach.html#nhatky">Xem thời hạn lưu ít nhất 2 năm</a>. Ảnh và video có thể bị xóa trước khi tài khoản được đóng. Hồ sơ, vị trí, tin nhắn liên quan và tệp của bạn sẽ bị xóa. Người nhận có thể đã lưu bản sao bên ngoài NearLove.</p><p id="state" tabindex="-1" style="padding:14px;border:2px solid #9a3412;border-radius:12px;overflow-wrap:anywhere;background:white;font-weight:bold" role="status">Đang kiểm tra phiên đăng nhập…</p>
 <a id="login" href="index.html" hidden>Đăng nhập rồi quay lại trang này</a>
@@ -14,6 +14,7 @@
 <p>Chủ ứng dụng xác minh quyền sở hữu và xử lý yêu cầu thủ công trong 24 giờ làm việc sau khi xác minh. Nếu bạn quản lý nhóm có thành viên khác, hãy liên hệ để xử lý quyền sở hữu nhóm trước.</p></section>
 <a href="chinh-sach.html#xoa">Chính sách quyền riêng tư</a></main>
 <script type="module">
+import {ask} from './dialogs.mjs'
 import {createClient} from './supabase.mjs';const s=createClient('https://lletzvzveneccghbeynr.supabase.co','sb_publishable_ppbuYXBZk73xY20klnYVZw_rQimThl1');
 const form=document.querySelector('form'), status=document.querySelector('#state');
 const {data:{user}}=await s.auth.getUser();
@@ -67,7 +68,7 @@ if(!user){
     return;
    }
    if(!pass.value){show('Hãy nhập mật khẩu NearLove.');return;}
-   if(!check&&!confirm('Xóa vĩnh viễn tài khoản '+user.email+' và dữ liệu liên quan? Không thể hoàn tác.'))return;
+   if(!check&&!await ask('Xóa vĩnh viễn tài khoản '+user.email+' và dữ liệu liên quan? Không thể hoàn tác.'))return;
    show('Đang xác minh…');
    const auth=await limit(s.auth.signInWithPassword({email:user.email,password:pass.value}));
    pass.value='';
