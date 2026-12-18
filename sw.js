@@ -13,4 +13,22 @@ self.addEventListener('fetch', event => {
     {status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}
   )));
 });
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>cs.length?(cs.find(c=>c.url.startsWith(self.registration.scope))?.focus()||clients.openWindow('./')):clients.openWindow('./')))});
+self.addEventListener('push',event=>{
+ const kind=event.data?.text()
+ const call=kind==='call',group=kind==='group'
+ event.waitUntil(self.registration.showNotification('NearLove',{
+  body:call?'Bạn có cuộc gọi đến':group?'Bạn có tin nhắn nhóm mới':'Bạn có tin nhắn mới',
+  tag:call?'nearlove-call':group?'nearlove-group':'nearlove-message',
+  icon:'./icon-192.png',badge:'./icon-192.png',data:{kind}
+ }))
+})
+self.addEventListener('notificationclick',event=>{
+ event.notification.close()
+ event.waitUntil((async()=>{
+  const scope=self.registration.scope
+  const tabs=await clients.matchAll({type:'window',includeUncontrolled:true})
+  const app=tabs.find(c=>c.url.startsWith(scope)&&['','index.html'].includes(c.url.slice(scope.length).split(/[?#]/)[0]))
+  if(app){await app.focus();app.postMessage('nl-messages');return}
+  await clients.openWindow(new URL('index.html?alerts=messages',scope).href)
+ })())
+})

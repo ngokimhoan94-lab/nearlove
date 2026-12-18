@@ -25,7 +25,9 @@ dialog.nlPrompt.night{color-scheme:dark;--paper:#282220;--title:#fff6ef;--sub:#d
 .nlPrompt.danger .actions .accept{background:#b62f3e!important;color:white!important}
 .nlPrompt .actions button:active{transform:scale(.97)}
 .nlPrompt input{margin:18px 0 0;padding:13px 12px;background:var(--tint);border:1px solid var(--rim);color:var(--title);font:16px/1.4 system-ui;border-radius:14px;width:100%;box-sizing:border-box}
-.nlPrompt :focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+dialog.nlPrompt,dialog.nlPrompt :is(form,button,input):focus{outline:none!important;-webkit-tap-highlight-color:transparent}
+dialog.nlPrompt.keyboard .actions button:focus,dialog.nlPrompt input:focus{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--copper)!important}
+@media(forced-colors:active){dialog.nlPrompt :focus{outline:2px solid Highlight!important}}
 #nlSafetyOverlay{background:#180e0a85;backdrop-filter:blur(6px)}
 #nlSafetyOverlay .nlSheet{background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;border:1px solid var(--line)}
 #nlSafetyOverlay .nlSheetNote,#nlSafetyOverlay small{color:var(--muted)}
@@ -96,6 +98,9 @@ function panel(message,mode,initial){
   d.oncancel=e=>{e.preventDefault();done(false)}
   d.onclick=e=>{if(e.target===d)done(false)}
   q('form').onsubmit=e=>{e.preventDefault();done(true)}
+  d.addEventListener('keydown',e=>{if(e.key==='Tab')d.classList.add('keyboard')})
+  d.addEventListener('pointerdown',()=>d.classList.remove('keyboard'))
+  if(!input){q('form').tabIndex=-1;q('form').setAttribute('autofocus','')}
   document.body.append(d);d.showModal()
   if(copy)field.select()
  })
