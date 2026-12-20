@@ -118,7 +118,7 @@ body.nl4dark #prefs #prefAccount :is(a[href*=xoa],#logout){color:#ffa498}
 #gRoom [role=log] p{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:14px;margin:8px 0}
 #gRoom [role=log] button{font-size:13px;width:auto!important}#gRoom textarea{width:100%;margin:12px 0}
 #gStatus{margin:8px 0;color:var(--ink)}
-/* NearLove 12.2.3 — iPhone standalone safe areas and keyboard */
+/* NearLove 12.2.4 — iPhone standalone safe areas and keyboard */
 html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}body{padding-top:env(safe-area-inset-top);-webkit-tap-highlight-color:transparent}main{padding-bottom:calc(105px + env(safe-area-inset-bottom))}nav{height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px #30282310}nav button{min-width:0;touch-action:manipulation}#conversation{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}#privateChat{max-height:100dvh;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto}#chatForm input,#privateForm input,textarea,select,input{font-size:16px}dialog{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}#callDialog{padding-bottom:env(safe-area-inset-bottom)}
 </style><style>
 #discover{overflow:hidden}#discover details{margin:7px 0;padding:0;background:var(--soft);border-radius:16px}#discover summary{padding:11px 14px;cursor:pointer;font-size:14px;font-weight:600}#discover details[open]{padding:0 12px 10px}#discover label{display:block;margin:9px 0}#discover small{display:block;line-height:1.5}#discover input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
@@ -237,7 +237,51 @@ body.nl4dark #privateLog .body>small.pmSeen{color:#7ecdfa}
 body.nl4dark #prefAlerts .alertState[data-on=true]{color:#77dcbd}
 #prefAlerts .alertToggle,#prefAlerts .alertSettings{width:100%;font-size:15px;min-height:46px;border-radius:16px;margin:6px 0}
 #prefAlerts .alertPrefs .softAction{background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-</style><div id="savedNote" role="status" hidden></div><main><header class="premiumBrand"><img class="premiumMark" width="48" height="48" alt="" src="icon-192.png"><div><h1>NearLove</h1><small>Kết nối chân thành · 12.2.3</small></div></header><section id="auth"><h2>Chào bạn</h2><small>NearLove · Thử nghiệm nội bộ</small>
+/* Private chat: use rounded focus rings and our own playback controls on WebKit. */
+html body #privateChat[open]{border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;overflow:hidden;padding-top:env(safe-area-inset-top)}
+#privateChat :is(input,button),#messages :is(input:not([type=checkbox]),button),.nlPrompt .actions button{
+ -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent
+}
+#privateChat :is(input,button):focus,#messages :is(input,button):focus,#privateChat form:focus{outline:none}
+#privateChat #privateText:focus,#messages #nlSearch:focus{border-color:transparent;box-shadow:0 0 0 2px #c665334f inset!important}
+#privateChat button:focus-visible,#messages button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)!important}
+@media(pointer:coarse){#privateChat:not(.nlKeys) button:focus,#messages:not(.nlKeys) button:focus{box-shadow:none!important}}
+#privateChat .nlChatHeader,#privateChat #privateForm{border:0;box-shadow:none}
+#privateChat #privateForm input{font-size:16px;border-radius:30px}
+#privateChat #privateForm :is(#pmMic,#pmPhoto,button[aria-label="Gửi tin nhắn"]){border-radius:50%!important;width:42px;height:42px;min-width:42px}
+#privateChat #privateLog .nlMore{border-radius:50%!important;border:0!important}
+#privateChat .body{min-width:0}
+#privateChat #privateLog .bubble.voiceBubble{border-radius:28px 28px 28px 8px!important;overflow:hidden;background:var(--surface)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important;}
+#privateChat #privateLog .mine .bubble.voiceBubble{border-radius:28px 28px 8px 28px!important;background:linear-gradient(130deg,#ba5123,#9c3215)!important;color:#fff!important;box-shadow:none!important}
+#privateChat audio.nlAudio{display:none!important}
+#privateChat .nlPlayer{display:flex;align-items:center;gap:10px;width:min(248px,65vw);max-width:100%;min-width:0;padding:9px 12px 9px 9px;box-sizing:border-box;color:inherit}
+#privateChat .nlPlayer .playMemo{width:40px;min-width:40px;min-height:40px;height:40px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%!important;background:var(--soft);color:#a13b16;background:#fff1e4;border:0;box-shadow:none}
+#privateChat .mine .nlPlayer .playMemo{background:#fff5eb;color:#a13b16}
+#privateChat .playMemo svg{width:20px;height:20px;fill:currentColor}
+#privateChat .memoBars{margin:0;padding:0;min-width:0;flex:1;height:30px;display:flex;align-items:center;gap:2px;overflow:hidden;position:relative}
+#privateChat .memoBars i{border-radius:6px;flex:1;min-width:1px;background:currentColor;opacity:.38}
+#privateChat .memoBars i.done{opacity:1}
+#privateChat .memoSecs,#privateChat #voiceTime{font:600 13px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+#privateChat #voicePanel:not([hidden]){border-radius:25px!important;background:var(--surface)!important;margin:4px 10px max(12px,env(safe-area-inset-bottom));padding:10px;display:flex;align-items:center;gap:8px}
+#privateChat #voicePanel button{border-radius:22px!important;padding:10px 16px;box-shadow:none}
+#privateChat #voicePanel :is(#voiceSend,#voiceStop,#voiceBegin){flex:1;background:#a63c19;color:white}
+#privateChat #voicePanel #voiceBegin{background:linear-gradient(115deg,#b94d23,#a33515)!important;color:white!important}
+#privateChat #voicePanel #voiceCancel{flex:0 1 auto}
+#privateChat #voiceTime{margin-inline:6px;color:var(--accent)}
+#privateChat #voicePanel .nlPlayer{width:100%;padding:0 5px 4px;flex-basis:100%}
+#privateChat #voiceNote:not(:empty){padding:6px 7px;font-size:14px;line-height:1.45;max-height:24dvh;overflow:auto}
+#privateChat .pickMemo{background:transparent;color:var(--ink);display:block;width:auto;text-align:left;text-decoration:underline;padding:6px 0;margin:2px 0 0;box-shadow:none}
+#privateChat #voiceNote strong{display:block;font-size:17px;margin-bottom:5px}
+#privateChat.hasVoice #privateForm,#privateChat.hasVoice #nlTools{display:none!important}
+@media(forced-colors:active){#privateChat :focus-visible,#messages :focus-visible{outline:2px solid Highlight!important}}
+
+#privateChat .memoBars i{pointer-events:none}
+#privateChat #voicePanel #voicePreview{display:none!important}
+#privateChat #privateLog .voiceBubble audio{display:none!important}
+#messages #inbox{border:0!important;box-shadow:none!important;background:transparent;padding:0}
+#messages #inboxList .inboxRow{outline:none;border-radius:22px}
+#privateChat #nlTools,#privateChat #privateLog,#privateChat #privateStatus,#privateChat #nlTyping{border:none!important;box-shadow:none!important}
+</style><div id="savedNote" role="status" hidden></div><main><header class="premiumBrand"><img class="premiumMark" width="48" height="48" alt="" src="icon-192.png"><div><h1>NearLove</h1><small>Kết nối chân thành · 12.2.4</small></div></header><section id="auth"><h2>Chào bạn</h2><small>NearLove · Thử nghiệm nội bộ</small>
 <button type="button" hidden id="googleLogin" style="background:white;color:#242424;border:1px solid #ccc;box-shadow:none"><svg width="19" height="19" style="vertical-align:middle;margin-right:9px" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.74 3.27-8.09z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#fbbc05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9z"/><path fill="#ea4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.56 10.56 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36z"/></svg>Tiếp tục với Google</button><p hidden role="status" id="googleStatus" style="padding:12px;background:var(--soft);color:var(--ink);border-radius:12px;line-height:1.5"></p><button type="button" id="facebookLogin" hidden style="background:#1464dc;color:white">Tiếp tục với Facebook</button><p hidden id="orEmail" style="text-align:center;font-size:14px">hoặc dùng email</p><input id="email" autocomplete="username" aria-label="Email" required type="email" placeholder="Email"><input id="password" autocomplete="current-password" aria-label="Mật khẩu" type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)"><button id="login">Đăng nhập</button><button hidden style="display:none" id="signup">Đăng ký</button><div id="mailHelp" hidden role="status" style="background:var(--soft);color:var(--ink);padding:14px;border-radius:14px;margin-top:12px;line-height:1.55"><b id="mailTitle"></b><p id="mailText"></p><button type="button" id="sendAgain">Gửi lại thư xác nhận</button></div><p><a href="./gioi-thieu.html">Giới thiệu và cài đặt</a> · <a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p></section><section id="onboard" hidden><h2>Hoàn thiện hồ sơ</h2>
 <div id="trialBox" hidden><details class="brief"><summary>Quyền riêng tư và điều khoản</summary>
 <p>NearLove dùng hồ sơ để kết nối bạn với người khác. Nhật ký bảo mật lưu IP và mã tài khoản ít nhất 2 năm, kể cả khi xóa tài khoản. Máy chủ đặt tại Úc. Vị trí, camera và micrô được hỏi riêng.</p>
@@ -264,7 +308,7 @@ body.nl4dark #prefAlerts .alertState[data-on=true]{color:#77dcbd}
 <button id="gCreate">＋ Tạo nhóm riêng</button></div>
 <div class="groupTitle"><h3>Nhóm của bạn</h3><button id="gRefresh">Làm mới</button></div><div id="gList"></div></div>
 <button id="gBack">‹ Danh sách nhóm</button><div id="gStatus" role="status"></div><div id="gRoom"></div>
-</section><section id="messages" data-panel hidden><h2>Bạn bè & Tin nhắn</h2><div id="inbox"><h3>💬 Tin nhắn riêng</h3><p id="inboxStatus">Đang tải danh sách bạn bè…</p><input id="nlSearch" placeholder="Tìm bạn bè theo tên"><label class="nl45filter"><input type="checkbox" id="nl45unread"> Chỉ tin chưa đọc</label><button type="button" id="nl45refresh">Làm mới tin nhắn</button><div id="inboxList"></div></div><h3>Bạn bè và lời mời</h3><p id="friendNotice" role="status"></p><button id="refreshFriends">Cập nhật danh sách</button><div id="friendList"></div></section><section id="profile" data-panel hidden><div id="preview">♥</div><h2 id="myTitle">Hồ sơ của bạn</h2><div id="prefs"><h3>Cài đặt</h3><details name="prefs" id="prefEdit"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L17 4l3 3L8 19l-5 1z M14 7l3 3"/></svg>Chỉnh sửa hồ sơ</summary><label>Ảnh đại diện (JPG, PNG, WebP; tối đa 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input id="removePhoto" type="checkbox"> Xóa ảnh hiện tại</label><input id="name" maxlength="40" placeholder="Tên hiển thị"><label>Ngày sinh</label><input id="birth" type="date"><label>Giới tính</label><select id="gender"><option value="">Không chia sẻ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><input id="interests" maxlength="150" placeholder="Sở thích"><textarea id="bio" maxlength="500" placeholder="Giới thiệu bản thân"></textarea><label><input id="visible" type="checkbox"> Công khai tên, tuổi, ảnh và thông tin trên cho thành viên đủ 18 tuổi</label><p id="editError" role="alert"></p><button id="save">Lưu hồ sơ</button><small>Hãy kiểm tra kỹ thông tin và ảnh trước khi bật hiển thị hồ sơ.</small></details><details name="prefs" id="prefPrivate"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3 M12 14v3"/></svg>Quyền riêng tư</summary></details><details name="prefs" id="prefAlerts"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"/></svg>Thông báo</summary></details><details name="prefs" id="prefLook"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Giao diện</summary></details><details name="prefs" id="prefAccount"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5"/></svg>Tài khoản và an toàn</summary><p style="font-size:13px"><a href="./gioi-thieu.html">Giới thiệu · Cài ứng dụng</a><a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p><a href="./xoa.html">Xóa tài khoản và dữ liệu</a><p><a href="an-toan.html">An toàn và báo cáo vi phạm</a></p><button id="logout">Đăng xuất</button></details></div><h3>Album ảnh · Tối đa 5 ảnh</h3><small>Khi hồ sơ hiển thị, chỉ bạn bè đã kết nối và không bị chặn mới có thể mở album. Ảnh đại diện được hiển thị riêng.</small><input id="albumInput" type="file" multiple accept="image/jpeg,image/png,image/webp"><button id="addAlbum">Thêm ảnh vào album</button><div id="albumGrid" class="albumGrid"></div><p id="albumStatus" role="status"></p></section><nav><button data-tab="near"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg></span>Quanh đây</button><button data-tab="rooms"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 11h6"/></svg></span>Nhóm bạn</button><button data-tab="discover"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.5c0 4-8.8 10-8.8 10s-8.8-6-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>Ghép đôi</button><button data-tab="messages"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></span><span id="friendBadge" hidden></span>Tin nhắn</button><button data-tab="profile"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>Cá nhân</button></nav></div><p id="status" role="status"></p></main><dialog id="person"><h2>Hồ sơ thành viên</h2><div id="publicInfo"></div><form method="dialog"><button>Đóng</button></form></dialog><dialog id="photoFull"><img id="fullImage" alt="Ảnh phóng lớn"><form method="dialog"><button>Đóng ảnh</button></form></dialog><dialog id="privateChat"><header class="nlChatHeader"><button id="privateClose" aria-label="Quay lại"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h3 id="privateName"></h3><div id="privateCallButtons"><button id="nlSafety" type="button" aria-label="An toàn" title="An toàn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button id="voiceCall" aria-label="Gọi thoại" title="Gọi thoại"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg><span>Gọi thoại</span></button><button id="videoCall" aria-label="Gọi video" title="Gọi video"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Gọi video</span></button></div></header><div id="privateLog" style="height:48dvh;overflow:auto" role="log"></div><div id="callError" role="alert" hidden></div><p id="privateStatus" role="status"></p><div role="status" id="voiceNote"></div><div id="voicePanel" hidden><span id="voiceTime">00:00</span><audio id="voicePreview" preload="none" controls hidden></audio><button id="voiceStop" type="button">Dừng</button><button id="voiceCancel" type="button">Hủy</button><button id="voiceSend" type="button" hidden>Gửi</button></div><div id="nlTyping"></div><div id="nlReplyBar" hidden></div><div id="nlTools"><button type="button" id="nlEmoji">☺ Emoji</button></div><form id="privateForm"><button type="button" id="pmPhoto" aria-label="Gửi ảnh"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 5"/></svg></button><input type="file" id="pmFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="pmMic" aria-label="Ghi âm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button><input id="privateText" maxlength="5000" required placeholder="Nhập tin nhắn"><button aria-label="Gửi tin nhắn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z M22 2 11 13"/></svg></button></form></dialog><dialog id="pmViewer"><button type="button" id="pmViewerClose">Đóng ảnh ✕</button><img id="pmFullImage" alt="Ảnh tin nhắn"></dialog><dialog id="callDialog" aria-label="Cuộc gọi NearLove"><div id="callVersion">12.2.3</div><video id="remoteVideo" autoplay playsinline></video><div id="callIdentity"><div id="callAvatar"></div><h2 id="callPerson">Bạn bè</h2><div id="callTitle"></div><p id="callStatus" role="status"></p><button id="hearCall" type="button" hidden>Bật âm thanh</button><div id="callClock" hidden></div></div><video id="localVideo" autoplay playsinline muted></video><div id="callButtons"><button id="answerCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg></span><small>Nghe máy</small></button><button id="declineCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Từ chối</small></button><button id="micCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><small>Tắt micro</small></button><button id="camCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><small>Tắt camera</small></button><button id="endCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Kết thúc</small></button></div></dialog><script type="module">
+</section><section id="messages" data-panel hidden><h2>Bạn bè & Tin nhắn</h2><div id="inbox"><h3>💬 Tin nhắn riêng</h3><p id="inboxStatus">Đang tải danh sách bạn bè…</p><input id="nlSearch" placeholder="Tìm bạn bè theo tên"><label class="nl45filter"><input type="checkbox" id="nl45unread"> Chỉ tin chưa đọc</label><button type="button" id="nl45refresh">Làm mới tin nhắn</button><div id="inboxList"></div></div><h3>Bạn bè và lời mời</h3><p id="friendNotice" role="status"></p><button id="refreshFriends">Cập nhật danh sách</button><div id="friendList"></div></section><section id="profile" data-panel hidden><div id="preview">♥</div><h2 id="myTitle">Hồ sơ của bạn</h2><div id="prefs"><h3>Cài đặt</h3><details name="prefs" id="prefEdit"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L17 4l3 3L8 19l-5 1z M14 7l3 3"/></svg>Chỉnh sửa hồ sơ</summary><label>Ảnh đại diện (JPG, PNG, WebP; tối đa 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><label><input id="removePhoto" type="checkbox"> Xóa ảnh hiện tại</label><input id="name" maxlength="40" placeholder="Tên hiển thị"><label>Ngày sinh</label><input id="birth" type="date"><label>Giới tính</label><select id="gender"><option value="">Không chia sẻ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><input id="interests" maxlength="150" placeholder="Sở thích"><textarea id="bio" maxlength="500" placeholder="Giới thiệu bản thân"></textarea><label><input id="visible" type="checkbox"> Công khai tên, tuổi, ảnh và thông tin trên cho thành viên đủ 18 tuổi</label><p id="editError" role="alert"></p><button id="save">Lưu hồ sơ</button><small>Hãy kiểm tra kỹ thông tin và ảnh trước khi bật hiển thị hồ sơ.</small></details><details name="prefs" id="prefPrivate"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v11H4z M7 10V7a5 5 0 0 1 10 0v3 M12 14v3"/></svg>Quyền riêng tư</summary></details><details name="prefs" id="prefAlerts"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 2 4 0"/></svg>Thông báo</summary></details><details name="prefs" id="prefLook"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Giao diện</summary></details><details name="prefs" id="prefAccount"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8 11l3 3 5-5"/></svg>Tài khoản và an toàn</summary><p style="font-size:13px"><a href="./gioi-thieu.html">Giới thiệu · Cài ứng dụng</a><a href="./chinh-sach.html">Quyền riêng tư và điều khoản</a></p><a href="./xoa.html">Xóa tài khoản và dữ liệu</a><p><a href="an-toan.html">An toàn và báo cáo vi phạm</a></p><button id="logout">Đăng xuất</button></details></div><h3>Album ảnh · Tối đa 5 ảnh</h3><small>Khi hồ sơ hiển thị, chỉ bạn bè đã kết nối và không bị chặn mới có thể mở album. Ảnh đại diện được hiển thị riêng.</small><input id="albumInput" type="file" multiple accept="image/jpeg,image/png,image/webp"><button id="addAlbum">Thêm ảnh vào album</button><div id="albumGrid" class="albumGrid"></div><p id="albumStatus" role="status"></p></section><nav><button data-tab="near"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg></span>Quanh đây</button><button data-tab="rooms"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 11h6"/></svg></span>Nhóm bạn</button><button data-tab="discover"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.5c0 4-8.8 10-8.8 10s-8.8-6-8.8-10a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span>Ghép đôi</button><button data-tab="messages"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m4 7 8 6 8-6"/></svg></span><span id="friendBadge" hidden></span>Tin nhắn</button><button data-tab="profile"><span><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>Cá nhân</button></nav></div><p id="status" role="status"></p></main><dialog id="person"><h2>Hồ sơ thành viên</h2><div id="publicInfo"></div><form method="dialog"><button>Đóng</button></form></dialog><dialog id="photoFull"><img id="fullImage" alt="Ảnh phóng lớn"><form method="dialog"><button>Đóng ảnh</button></form></dialog><dialog id="privateChat"><header class="nlChatHeader"><button id="privateClose" aria-label="Quay lại"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h3 id="privateName"></h3><div id="privateCallButtons"><button id="nlSafety" type="button" aria-label="An toàn" title="An toàn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button id="voiceCall" aria-label="Gọi thoại" title="Gọi thoại"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg><span>Gọi thoại</span></button><button id="videoCall" aria-label="Gọi video" title="Gọi video"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span>Gọi video</span></button></div></header><div id="privateLog" style="height:48dvh;overflow:auto" role="log"></div><div id="callError" role="alert" hidden></div><p id="privateStatus" role="status"></p><div role="status" id="voiceNote"></div><div id="voicePanel" hidden><span id="voiceTime">00:00</span><input type="file" accept="audio/*,.m4a" id="memoFile" hidden><audio id="voicePreview" preload="metadata" hidden></audio><button type="button" id="voiceBegin" hidden>Bắt đầu ghi</button><button id="voiceStop" type="button">Dừng</button><button id="voiceCancel" type="button">Hủy</button><button id="voiceSend" type="button" hidden>Gửi</button></div><div id="nlTyping"></div><div id="nlReplyBar" hidden></div><div id="nlTools"><button type="button" id="nlEmoji">☺ Emoji</button></div><form id="privateForm"><button type="button" id="pmPhoto" aria-label="Gửi ảnh"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 5"/></svg></button><input type="file" id="pmFile" accept="image/jpeg,image/png,image/webp" hidden><button type="button" id="pmMic" aria-label="Ghi âm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></button><input id="privateText" maxlength="5000" required placeholder="Nhập tin nhắn"><button aria-label="Gửi tin nhắn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7Z M22 2 11 13"/></svg></button></form></dialog><dialog id="pmViewer"><button type="button" id="pmViewerClose">Đóng ảnh ✕</button><img id="pmFullImage" alt="Ảnh tin nhắn"></dialog><dialog id="callDialog" aria-label="Cuộc gọi NearLove"><div id="callVersion">12.2.4</div><video id="remoteVideo" autoplay playsinline></video><div id="callIdentity"><div id="callAvatar"></div><h2 id="callPerson">Bạn bè</h2><div id="callTitle"></div><p id="callStatus" role="status"></p><button id="hearCall" type="button" hidden>Bật âm thanh</button><div id="callClock" hidden></div></div><video id="localVideo" autoplay playsinline muted></video><div id="callButtons"><button id="answerCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/></svg></span><small>Nghe máy</small></button><button id="declineCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Từ chối</small></button><button id="micCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><small>Tắt micro</small></button><button id="camCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></span><small>Tắt camera</small></button><button id="endCall" class="callAction"><span aria-hidden="true"><svg class="nlIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15a15 15 0 0 1 18 0v4l-5-1v-4a12 12 0 0 0-8 0v4l-5 1z"/></svg></span><small>Kết thúc</small></button></div></dialog><script type="module">
 import {attachFaces} from './expressions.mjs'
 import {setupAlerts} from './alerts.mjs'
 import {ask,entry,notice} from './dialogs.mjs'
@@ -392,7 +436,7 @@ let privatePeer=null,privateTimer=null,privateBusy=false,privateVersion=0;
 async function openPrivate(id,name){$('callError').hidden=true;if(!user)return;voiceReset();nlClearReply();privatePeer=id;privateVersion++;peerAvatar='';peerLabel=name;const head=$('privateName');head.replaceChildren();const av=document.createElement('span');av.className='avatar';paint(av,'',name[0]);const label=document.createElement('span');label.textContent=name;head.append(av,label);const presence=document.createElement("small");presence.id="pmPresence";label.append(document.createElement("br"),presence);updatePresence();const pv=privateVersion;s.from('public_cards').select('avatar').eq('id',id).maybeSingle().then(q=>{if(pv===privateVersion){peerAvatar=q.data?.avatar||'';paint(av,peerAvatar,name[0]);refreshPrivate()}});$('privateLog').replaceChildren();$('privateText').value='';$('privateStatus').textContent='Đang tải…';if(!$('privateChat').open)$('privateChat').showModal();clearInterval(privateTimer);privateTimer=setInterval(refreshPrivate,2500);await refreshPrivate()}
 $('privateClose').onclick=()=>$('privateChat').close();$('privateChat').addEventListener('close',()=>{privatePeer=null;privateVersion++;clearInterval(privateTimer)});
 let nlRenderKey="";
-async function refreshPrivate(){if(!user||!privatePeer||privateBusy)return;privateBusy=true;const uid=user.id,peer=privatePeer,v=privateVersion;try{const q=await s.from('private_messages').select('id,sender_id,recipient_id,body,created_at,read_at,delivered_at,image_data,voice_data,reply_to,recalled_at').or(`and(sender_id.eq.${uid},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${uid})`).order('created_at',{ascending:false}).limit(100);if(v!==privateVersion||user?.id!==uid)return;if(q.error)throw q.error;const history=await s.from('nl_calls').select('id,caller_id,callee_id,kind,status,created_at').or(`and(caller_id.eq.${uid},callee_id.eq.${peer}),and(caller_id.eq.${peer},callee_id.eq.${uid})`).order('created_at',{ascending:false}).limit(50);if(v!==privateVersion||user?.id!==uid)return;const log=$('privateLog'),bottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;if(log.querySelector("audio:not([paused])") && [...log.querySelectorAll("audio")].some(a=>!a.paused))return;const renderKey=JSON.stringify([v,avatar,peerAvatar,q.data,history.data]);if(renderKey!==nlRenderKey){nlRenderKey=renderKey;log.replaceChildren();for(const m of [...q.data,...(history.data||[]).map(c=>({...c,isCall:true,sender_id:c.caller_id}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at))){if(m.isCall){const event=document.createElement('div');event.className='nlCallHistory';const status=m.status==='ringing'&&Date.now()-Date.parse(m.created_at)>60000?'missed':m.status;event.textContent=(m.kind==='video'?'Cuộc gọi video':'Cuộc gọi thoại')+' · '+({ringing:'Đang gọi',accepted:'Đã nhận',declined:'Từ chối',ended:'Đã kết thúc',missed:'Cuộc gọi nhỡ',cancelled:'Đã hủy'}[status]||status)+' · '+new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});log.append(event);continue}const line=document.createElement('div');line.className='line'+(m.sender_id===uid?' mine':'');const body=document.createElement('div');body.className='body';const bubble=document.createElement('div');bubble.className='bubble';if(m.recalled_at){bubble.textContent="Tin nhắn đã thu hồi"}else if(m.image_data&&/^data:image\/jpeg;base64,/.test(m.image_data)){bubble.classList.add('photoBubble');const im=document.createElement('img');im.className='pmImage';im.src=m.image_data;im.alt='Ảnh tin nhắn';im.onclick=()=>{ $('pmFullImage').src=im.src;$('pmViewer').showModal()};bubble.append(im)}else if(m.voice_data&&/^data:audio\/(webm|mp4|ogg|aac|mpeg|wav)(;[^,]*)?,/i.test(m.voice_data)){bubble.classList.add('voiceBubble');const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=m.voice_data;bubble.append(a)}else bubble.textContent=m.body;const meta=document.createElement('small');meta.textContent=new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+(m.sender_id===uid?(m.read_at?' · ✓✓ Đã xem':m.delivered_at?' · ✓✓ Đã nhận':' · ✓ Đã gửi'):'');if(m.sender_id===uid&&m.read_at)meta.className='pmSeen';if(m.reply_to&&!m.recalled_at){const r=q.data.find(x=>x.id===m.reply_to);const quote=document.createElement('div');quote.className='nlReply';quote.textContent=r&&!r.recalled_at?(r.image_data?'Ảnh':r.voice_data?'Tin nhắn thoại':r.body.slice(0,100)):'Tin nhắn không còn hiển thị';body.append(quote)}body.append(bubble,meta);if(!m.recalled_at){const menu=document.createElement('button');menu.type='button';menu.className='nlMsgAction nlMore';menu.textContent='⋯';menu.setAttribute('aria-label','Tùy chọn tin nhắn');const show=()=>nlMessageMenu(m,uid);menu.onclick=show;meta.append(menu);let timer,x,y;const cancel=()=>clearTimeout(timer);bubble.addEventListener('pointerdown',e=>{if(e.target.closest('audio,img'))return;x=e.clientX;y=e.clientY;timer=setTimeout(show,500)});bubble.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const ev of ['pointerup','pointercancel','pointerleave'])bubble.addEventListener(ev,cancel);bubble.addEventListener('contextmenu',e=>{if(!e.target.closest('audio,img')){e.preventDefault();show()}});}const av=document.createElement('span');av.className='avatar';paint(av,m.sender_id===uid?avatar:peerAvatar,m.sender_id===uid?($('name').value[0]||'T'):(peerLabel[0]||'?'));if(m.sender_id===uid)line.append(body,av);else line.append(av,body);log.append(line);if(m.sender_id!==uid&&!m.recalled_at&&riskText(m.body))log.append(el('small','riskHint','Cẩn thận với liên kết và yêu cầu tiền. Không chia sẻ mã OTP.'))}if(bottom)log.scrollTop=log.scrollHeight;}const ids=q.data.filter(m=>m.recipient_id===uid&&!m.read_at).map(m=>m.id);if(ids.length&&document.visibilityState==='visible'){const z=await s.from('private_messages').update({read_at:new Date().toISOString()}).in('id',ids).is('read_at',null);if(z.error)throw z.error}$('privateStatus').textContent=''}catch(e){$('privateStatus').textContent=e.message}finally{privateBusy=false}}
+async function refreshPrivate(){if(!user||!privatePeer||privateBusy)return;privateBusy=true;const uid=user.id,peer=privatePeer,v=privateVersion;try{const q=await s.from('private_messages').select('id,sender_id,recipient_id,body,created_at,read_at,delivered_at,image_data,voice_data,reply_to,recalled_at').or(`and(sender_id.eq.${uid},recipient_id.eq.${peer}),and(sender_id.eq.${peer},recipient_id.eq.${uid})`).order('created_at',{ascending:false}).limit(100);if(v!==privateVersion||user?.id!==uid)return;if(q.error)throw q.error;const history=await s.from('nl_calls').select('id,caller_id,callee_id,kind,status,created_at').or(`and(caller_id.eq.${uid},callee_id.eq.${peer}),and(caller_id.eq.${peer},callee_id.eq.${uid})`).order('created_at',{ascending:false}).limit(50);if(v!==privateVersion||user?.id!==uid)return;const log=$('privateLog'),bottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;if([...log.querySelectorAll('audio')].some(a=>!a.paused))return;const renderKey=JSON.stringify([v,avatar,peerAvatar,q.data,history.data]);if(renderKey!==nlRenderKey){nlRenderKey=renderKey;log.replaceChildren();for(const m of [...q.data,...(history.data||[]).map(c=>({...c,isCall:true,sender_id:c.caller_id}))].sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at))){if(m.isCall){const event=document.createElement('div');event.className='nlCallHistory';const status=m.status==='ringing'&&Date.now()-Date.parse(m.created_at)>60000?'missed':m.status;event.textContent=(m.kind==='video'?'Cuộc gọi video':'Cuộc gọi thoại')+' · '+({ringing:'Đang gọi',accepted:'Đã nhận',declined:'Từ chối',ended:'Đã kết thúc',missed:'Cuộc gọi nhỡ',cancelled:'Đã hủy'}[status]||status)+' · '+new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});log.append(event);continue}const line=document.createElement('div');line.className='line'+(m.sender_id===uid?' mine':'');const body=document.createElement('div');body.className='body';const bubble=document.createElement('div');bubble.className='bubble';if(m.recalled_at){bubble.textContent="Tin nhắn đã thu hồi"}else if(m.image_data&&/^data:image\/jpeg;base64,/.test(m.image_data)){bubble.classList.add('photoBubble');const im=document.createElement('img');im.className='pmImage';im.src=m.image_data;im.alt='Ảnh tin nhắn';im.onclick=()=>{ $('pmFullImage').src=im.src;$('pmViewer').showModal()};bubble.append(im)}else if(m.voice_data&&/^data:audio\/(webm|mp4|ogg|aac|mpeg|wav)(;[^,]*)?,/i.test(m.voice_data)){bubble.classList.add('voiceBubble');attachMemo(bubble,m.voice_data)}else bubble.textContent=m.body;const meta=document.createElement('small');meta.textContent=new Date(m.created_at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+(m.sender_id===uid?(m.read_at?' · ✓✓ Đã xem':m.delivered_at?' · ✓✓ Đã nhận':' · ✓ Đã gửi'):'');if(m.sender_id===uid&&m.read_at)meta.className='pmSeen';if(m.reply_to&&!m.recalled_at){const r=q.data.find(x=>x.id===m.reply_to);const quote=document.createElement('div');quote.className='nlReply';quote.textContent=r&&!r.recalled_at?(r.image_data?'Ảnh':r.voice_data?'Tin nhắn thoại':r.body.slice(0,100)):'Tin nhắn không còn hiển thị';body.append(quote)}body.append(bubble,meta);if(!m.recalled_at){const menu=document.createElement('button');menu.type='button';menu.className='nlMsgAction nlMore';menu.textContent='⋯';menu.setAttribute('aria-label','Tùy chọn tin nhắn');const show=()=>nlMessageMenu(m,uid);menu.onclick=show;meta.append(menu);let timer,x,y;const cancel=()=>clearTimeout(timer);bubble.addEventListener('pointerdown',e=>{if(e.target.closest('audio,img,.nlPlayer'))return;x=e.clientX;y=e.clientY;timer=setTimeout(show,500)});bubble.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});for(const ev of ['pointerup','pointercancel','pointerleave'])bubble.addEventListener(ev,cancel);bubble.addEventListener('contextmenu',e=>{if(!e.target.closest('audio,img,.nlPlayer')){e.preventDefault();show()}});}const av=document.createElement('span');av.className='avatar';paint(av,m.sender_id===uid?avatar:peerAvatar,m.sender_id===uid?($('name').value[0]||'T'):(peerLabel[0]||'?'));if(m.sender_id===uid)line.append(body,av);else line.append(av,body);log.append(line);if(m.sender_id!==uid&&!m.recalled_at&&riskText(m.body))log.append(el('small','riskHint','Cẩn thận với liên kết và yêu cầu tiền. Không chia sẻ mã OTP.'))}if(bottom)log.scrollTop=log.scrollHeight;}const ids=q.data.filter(m=>m.recipient_id===uid&&!m.read_at).map(m=>m.id);if(ids.length&&document.visibilityState==='visible'){const z=await s.from('private_messages').update({read_at:new Date().toISOString()}).in('id',ids).is('read_at',null);if(z.error)throw z.error}$('privateStatus').textContent=''}catch(e){$('privateStatus').textContent=e.message}finally{privateBusy=false}}
 $('privateForm').onsubmit=async e=>{e.preventDefault();const uid=user?.id,peer=privatePeer,body=$('privateText').value.trim(),v=privateVersion;if(!uid||!peer||!body)return;const b=e.currentTarget.querySelector('button:not([type=button])');b.disabled=true;try{if(!allowed(body))return;const q=await s.from('private_messages').insert({sender_id:uid,recipient_id:peer,body,reply_to:nlReply});if(q.error)throw q.error;if(v===privateVersion){$('privateText').value='';nlClearReply();await refreshPrivate();$('privateLog').scrollTop=$('privateLog').scrollHeight}}catch(e){$('privateStatus').textContent=e.message}finally{b.disabled=false}};
 
 let inboxVersion=0;
@@ -634,16 +678,67 @@ const bridge=!isApk&&gReturn==='android';
 if(bridge||gCode||gReturn){$('auth').hidden=true;document.querySelector('main').prepend(gStatus);googleNotice('Đang hoàn tất đăng nhập…')}
 function elLogin(){const a=document.createElement('a');a.href=location.pathname;a.textContent='Quay lại đăng nhập';a.style.display='block';return a}
 
-let voice=null
+let voice=null,memoSentTimer=null
 const mic=$('pmMic'),vp=$('voicePreview'),voiceNote=$('voiceNote')
+const chat=$('privateChat')
+for(const region of [chat,$('messages')]){
+ region.addEventListener('keydown',e=>{if(e.key==='Tab')region.classList.add('nlKeys')})
+ region.addEventListener('pointerdown',()=>region.classList.remove('nlKeys'))
+}
+const memoTime=t=>Number.isFinite(t)?String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'):'–:––'
+const appleVoice=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+function createMemoPlayer(audio){
+ audio.controls=false;audio.className='nlAudio';audio.hidden=true;audio.setAttribute('playsinline','')
+ const player=document.createElement('div');player.className='nlPlayer'
+ player.innerHTML='<button type="button" class="playMemo"><svg aria-hidden="true" viewBox="0 0 24 24"><path></path></svg></button><span class="memoBars" aria-hidden="true"></span><span class="memoSecs"></span>'
+ const play=player.firstElementChild,bars=play.nextElementSibling,time=bars.nextElementSibling
+ for(const height of [5,9,15,10,22,14,8,18,25,14,11,20,9,15,24,17,12,21,25,16,9,15,20,9,5]){
+  const stick=document.createElement('i');stick.style.height=height+'px';bars.append(stick)
+ }
+ function update(){
+  const running=!audio.paused&&!audio.ended
+  play.setAttribute('aria-label',running?'Tạm dừng':'Phát tin nhắn thoại')
+  play.querySelector('path').setAttribute('d',running?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3L21 12L6 21Z')
+  const total=Number.isFinite(audio.duration)?audio.duration:Number(audio.dataset.seconds)
+  const elapsed=audio.ended?0:audio.currentTime
+  time.textContent=memoTime(elapsed>0?elapsed:Math.ceil(total))
+  Array.from(bars.children).forEach((bar,i)=>bar.classList.toggle('done',i<elapsed/total*bars.children.length))
+ }
+ const failed=()=>{if(player.isConnected&&(!voice||audio===vp))voiceNote.textContent='Không phát được đoạn âm thanh này. Hãy thử lại trong Safari hoặc Chrome.'}
+ play.onclick=()=>{
+  if(!audio.paused){audio.pause();return}
+  chat.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()})
+  if(audio.ended)audio.currentTime=0
+  audio.play().catch(e=>{if(e.name!=='AbortError')failed()})
+ }
+ for(const ev of ['timeupdate','play','pause','ended','loadedmetadata','durationchange','emptied'])audio.addEventListener(ev,update)
+ update()
+ return player
+}
+function attachMemo(bubble,data){
+ const audio=document.createElement('audio');audio.preload='metadata'
+ const ui=createMemoPlayer(audio)
+ audio.src=data
+ bubble.append(audio,ui)
+}
+const previewUI=createMemoPlayer(vp)
+vp.after(previewUI);previewUI.hidden=true
+function pauseMessages(){chat.querySelectorAll('audio').forEach(a=>a.pause())}
+function discardPreview(){
+ vp.pause();vp.removeAttribute('src');delete vp.dataset.seconds;vp.load()
+ previewUI.hidden=true
+}
+
+
 function voiceCurrent(v){
  return !!v&&voice===v&&privateVersion===v.version&&privatePeer===v.peer&&user?.id===v.uid&&$('privateChat').open
 }
 function releaseMic(v){
- v.cancelNative?.()
+ v.cancelNative?.();v.clearProbe?.()
+ clearTimeout(v.watch)
  clearInterval(v.clock);clearTimeout(v.deadline)
  if(v.rec&&v.rec.state!=='inactive')try{v.rec.stop()}catch{}
- if(v.node){v.node.onaudioprocess=null;v.node.disconnect();v.source.disconnect()}
+ if(v.node){v.node.onaudioprocess=null;v.node.disconnect();v.source?.disconnect()}
  if(v.ctx&&v.ctx.state!=='closed')v.ctx.close().catch(()=>{})
  v.stream?.getTracks().forEach(t=>t.stop())
  v.stream=null;v.node=null
@@ -651,7 +746,8 @@ function releaseMic(v){
 function voiceReset(message=''){
  const v=voice;voice=null
  if(v){releaseMic(v);v.reader?.abort()}
- vp.pause();vp.removeAttribute('src');vp.load();vp.hidden=true
+ discardPreview();chat.classList.remove('hasVoice')
+ beginMemo.onclick=null;beginMemo.hidden=true;$('voiceTime').hidden=false;awaitingMemo=null
  $('voicePanel').hidden=true;mic.disabled=false
  $('voiceSend').disabled=$('voiceCancel').disabled=$('voiceStop').disabled=false
  $('voiceSend').hidden=true;$('voiceStop').hidden=false
@@ -673,7 +769,9 @@ function previewVoice(v,blob){
   v.reader=null
   if(!reader.result||reader.result.length>2000000)return voiceReset('Bản ghi quá lớn. Hãy ghi một đoạn ngắn hơn.')
   v.data=reader.result
-  vp.src=v.data;vp.hidden=false;$('voiceSend').hidden=false
+  vp.dataset.seconds=String(v.seconds||Math.max(1,Math.round((Date.now()-v.begin)/1000)))
+  vp.src=v.data;previewUI.hidden=false;vp.dispatchEvent(new Event('durationchange'))
+  $('voiceTime').hidden=true;$('voiceSend').hidden=false
   voiceNote.textContent='Nghe lại trước khi gửi'
  }
  reader.readAsDataURL(blob)
@@ -683,7 +781,7 @@ function previewVoice(v,blob){
 function pcmRecorder(v){
  const Context=window.AudioContext||window.webkitAudioContext
  if(!Context)throw Error('audio')
- const ctx=v.ctx=new Context()
+ const ctx=v.ctx=v.ctx||new Context()
  const src=v.source=ctx.createMediaStreamSource(v.stream)
  const node=v.node=ctx.createScriptProcessor(2048,1,1)
  const rate=12000,samples=new Int16Array(rate*60)
@@ -698,9 +796,10 @@ function pcmRecorder(v){
     sum=n=0;step-=ctx.sampleRate
    }
   }
+  v.pcmCount=count
  }
  src.connect(node);node.connect(ctx.destination)
- ctx.resume().catch(()=>voiceFail(v,'Không thể mở âm thanh. Hãy thử lại trong trình duyệt.'))
+ ctx.resume().catch(()=>{})
  v.stop=()=>{
   if(count<rate/5)return voiceReset('Đoạn ghi quá ngắn. Vui lòng ghi lại.')
   const bytes=count*2,buf=new ArrayBuffer(bytes+44),d=new DataView(buf)
@@ -712,26 +811,50 @@ function pcmRecorder(v){
   previewVoice(v,new Blob([buf],{type:'audio/wav'}))
  }
 }
-function startVoice(v){
+function prepareRecorder(v){
+ // Keep the same microphone stream for both paths. The PCM copy is bounded to 60s.
+ let pcm=null
+ const enablePCM=()=>{
+  try{pcmRecorder(v);pcm=v.stop;v.stop=null}catch{pcm=null}
+ }
+ if(appleVoice)enablePCM()
  if(window.MediaRecorder){
-  for(const type of ['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','']){
+  const formats=appleVoice?['audio/mp4','audio/mp4;codecs=mp4a.40.2','']:['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','']
+  for(const type of formats){
    try{
-    if(type&&!MediaRecorder.isTypeSupported?.(type))continue
-    const rec=new MediaRecorder(v.stream,type?{mimeType:type,audioBitsPerSecond:32000}:{})
+    if(type&&MediaRecorder.isTypeSupported&&!MediaRecorder.isTypeSupported(type))continue
+    const rec=new MediaRecorder(v.stream,type?{mimeType:type,audioBitsPerSecond:48000}:{})
     const chunks=[]
-    rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)}
-    rec.onerror=()=>{if(v.rec===rec)voiceFail(v,'Ghi âm bị gián đoạn. Hãy kiểm tra mic và thử lại.')}
-    rec.onstop=()=>{
-     if(v.rec!==rec||!voiceCurrent(v))return
-     const mime=(chunks[0]?.type||rec.mimeType||type).split(';')[0].toLowerCase().replace(/^video\/(mp4|webm)$/,'audio/$1')
-     if(!/^audio\/(mp4|webm|ogg|aac|mpeg|wav)$/.test(mime))return voiceReset('Máy không hỗ trợ định dạng ghi âm này.')
-     previewVoice(v,new Blob(chunks,{type:mime}))
+    const finish=(broken=false)=>{
+     if(v.rec!==rec||!voiceCurrent(v)||v.blob)return
+     if(!v.stopping&&pcm){v.usePcm=true;return}
+     v.rec=null
+     const mime=(chunks[0]?.type||rec.mimeType||type||'').split(';')[0].trim().toLowerCase()
+      .replace(/^video\/(mp4|webm)$/,'audio/$1').replace(/^audio\/(x-m4a|m4a)$/,'audio/mp4')
+     const valid=/^audio\/(mp4|webm|ogg|aac|mpeg|wav)$/.test(mime)
+     const blob=valid&&!broken?new Blob(chunks,{type:mime}):null
+     if(blob&&blob.size>=128&&blob.size<=1499900){previewVoice(v,blob);return}
+     if(pcm&&v.pcmCount>=2400){pcm();return}
+     if(blob&&blob.size>1499900){voiceFail(v,'Bản ghi quá lớn. Hãy ghi một đoạn ngắn hơn.');return}
+     voiceFail(v,'Chưa nhận được âm thanh. Hãy kiểm tra micrô và ghi ít nhất một giây.')
     }
-    rec.start();v.rec=rec;v.stop=()=>{if(rec.state!=='inactive')rec.stop()};return
+    rec.ondataavailable=e=>{if(v.rec===rec&&e.data?.size)chunks.push(e.data)}
+    rec.onerror=()=>finish(true)
+    rec.onstop=()=>finish()
+    rec.start();v.rec=rec
+    v.stop=()=>{
+     if(v.usePcm){pcm();return}
+     if(rec.state==='inactive'){finish();return}
+     try{rec.stop()}catch{finish(true);return}
+     if(pcm&&v.pcmCount>=2400&&v.rec===rec)v.watch=setTimeout(()=>finish(true),2400)
+    }
+    return
    }catch{}
   }
  }
- pcmRecorder(v)
+ if(!pcm)enablePCM()
+ if(!pcm)throw Error('audio')
+ v.stop=pcm
 }
 function stopVoice(){
  const v=voice
@@ -774,30 +897,101 @@ function nativeRecord(v){
   if(!send('START')){detach();reject(Error('failed'))}
  })
 }
+const beginMemo=$('voiceBegin'),memoFile=$('memoFile')
+let awaitingMemo=null
+function selectFile(v){
+ const alt=document.createElement('button')
+ alt.className='pickMemo';alt.type='button';alt.textContent='Chọn bản ghi có sẵn'
+ alt.onclick=()=>{
+  if(privateVersion!==v.version||privatePeer!==v.peer||user?.id!==v.uid||!chat.open)return
+  awaitingMemo=v;memoFile.value='';memoFile.click()
+ }
+ voiceNote.append(alt)
+}
+memoFile.onchange=()=>{
+ const old=awaitingMemo,file=memoFile.files?.[0];awaitingMemo=null;memoFile.value=''
+ if(!old||!file||old.version!==privateVersion||old.peer!==privatePeer||old.uid!==user?.id||!chat.open)return
+ if(voice&&voice!==old)return
+ voiceReset()
+ const mime=(file.type||(/\.m4a$/i.test(file.name)?'audio/mp4':'')).toLowerCase().replace(/^audio\/(m4a|x-m4a)$/,'audio/mp4').replace('audio/x-wav','audio/wav')
+ if(!/^audio\/(mp4|mpeg|wav|aac|ogg|webm)$/.test(mime)||file.size<128||file.size>1499900){
+  voiceNote.textContent='Hãy chọn tệp âm thanh ngắn hơn 60 giây và dưới 1,5 MB.';selectFile(old);return
+ }
+ const v=voice={uid:old.uid,peer:old.peer,version:old.version}
+ pauseMessages();chat.classList.add('hasVoice');mic.disabled=true
+ $('voicePanel').hidden=false;$('voiceStop').hidden=$('voiceTime').hidden=true
+ voiceNote.textContent='Đang kiểm tra bản ghi…'
+ const probe=document.createElement('audio')
+ const reader=v.reader=new FileReader()
+ v.clearProbe=()=>{probe.onloadedmetadata=probe.onerror=null;probe.removeAttribute('src');v.clearProbe=null}
+ const bad=()=>{
+  if(!voiceCurrent(v))return
+  voiceFail(v,'Không đọc được tệp hoặc bản ghi dài hơn 60 giây. Hãy chọn tệp M4A ngắn hơn.');selectFile(old)
+ }
+ probe.onerror=bad
+ probe.onloadedmetadata=()=>{
+  if(!voiceCurrent(v))return
+  if(!Number.isFinite(probe.duration)||probe.duration<=0||probe.duration>60.1){bad();return}
+  v.seconds=probe.duration;v.clearProbe()
+  previewVoice(v,file.slice(0,file.size,mime))
+ }
+ v.deadline=setTimeout(bad,10000);probe.preload='metadata'
+ reader.onerror=bad
+ reader.onload=()=>{if(voiceCurrent(v)){v.reader=null;probe.src=reader.result;probe.load()}}
+ reader.readAsDataURL(file.slice(0,file.size,mime))
+}
 async function browserRecord(v){
- v.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ const request=navigator.mediaDevices.getUserMedia({audio:true,video:false})
+ // iOS resumes AudioContext reliably only during the original trusted tap.
+ if(appleVoice)try{
+  v.ctx=new (window.AudioContext||window.webkitAudioContext)()
+  v.ctx.resume().catch(()=>{})
+ }catch{}
+ v.stream=await request
  if(!voiceCurrent(v)){releaseMic(v);return}
- if(!v.stream.getAudioTracks().some(t=>t.readyState==='live'))throw Error('mic')
- startVoice(v)
+ const track=v.stream.getAudioTracks().find(t=>t.readyState==='live')
+ if(!track)throw Error('mic')
+ track.addEventListener?.('ended',()=>{if(voiceCurrent(v)&&v.stop&&!v.stopping&&!v.blob)stopVoice()},{once:true})
+ prepareRecorder(v)
 }
 mic.onclick=async()=>{
  if(voice||!privatePeer||!user)return
  const v={uid:user.id,peer:privatePeer,version:privateVersion}
- if(!androidVoice&&!navigator.mediaDevices?.getUserMedia){voiceNote.textContent='Hãy mở NearLove bằng Chrome hoặc Safari để dùng micrô.';return}
- if(!await ask('Bật micrô để ghi tin nhắn thoại?')||voice||v.uid!==user?.id||privatePeer!==v.peer||privateVersion!==v.version||!$('privateChat').open)return
- voice=v
+ if(!androidVoice&&!navigator.mediaDevices?.getUserMedia){
+  voiceNote.textContent='Trình duyệt này không mở được micrô. Mở NearLove trong Safari hoặc Chrome.'
+  selectFile(v);return
+ }
+ if(appleVoice){
+  $('privateText').blur();pauseMessages();voice=v;mic.disabled=true
+  chat.classList.add('hasVoice')
+  voiceNote.innerHTML='<strong>Ghi tin nhắn thoại</strong>Cho phép dùng micrô để ghi tối đa 60 giây. Bạn có thể nghe lại trước khi gửi.'
+  selectFile(v)
+  $('voiceTime').hidden=$('voiceStop').hidden=true
+  $('voicePanel').hidden=beginMemo.hidden=false
+  beginMemo.onclick=()=>{if(voiceCurrent(v)&&!v.started)beginRecording(v)}
+  return
+ }
+ if(!await ask('Bật micrô để ghi tin nhắn thoại?')||voice||v.uid!==user?.id||privatePeer!==v.peer||privateVersion!==v.version||!chat.open)return
+ voice=v;beginRecording(v)
+}
+async function beginRecording(v){
+ pauseMessages()
+ v.started=true;beginMemo.hidden=true;beginMemo.onclick=null
+ chat.classList.add('hasVoice')
+ $('voiceTime').hidden=$('voiceStop').hidden=false
+ v.deadline=setTimeout(()=>voiceFail(v,'Chưa mở được micrô. Hãy kiểm tra quyền rồi thử lại.'),60000)
  mic.disabled=true;voiceNote.textContent='Đang mở micrô…'
  $('voicePanel').hidden=false;$('voiceTime').textContent='00:00';$('voiceStop').disabled=true
  try{
   if(androidVoice){
-   try{await nativeRecord(v)}catch(e){
+   clearTimeout(v.deadline);try{await nativeRecord(v)}catch(e){
     if(e.message!=='failed'||!voiceCurrent(v)||!navigator.mediaDevices?.getUserMedia)throw e
     await browserRecord(v)
    }
   }else await browserRecord(v)
   if(!voiceCurrent(v)||v.blob)return
   $('voiceStop').disabled=false;voiceNote.textContent='● Đang ghi âm · Tối đa 60 giây'
-  const begin=Date.now()
+  clearTimeout(v.deadline);const begin=v.begin=Date.now()
   v.clock=setInterval(()=>{
    const n=Math.min(60,Math.floor((Date.now()-begin)/1000))
    $('voiceTime').textContent=n===60?'01:00':'00:'+String(n).padStart(2,'0')
@@ -806,9 +1000,10 @@ mic.onclick=async()=>{
  }catch(e){
   if(!voiceCurrent(v))return
   if(e.name==='NotAllowedError'||e.name==='SecurityError'||e.message==='denied'){
-   voiceFail(v,'Hãy cho phép NearLove dùng micrô trong cài đặt ứng dụng hoặc trình duyệt.')
+   voiceFail(v,appleVoice?'Mở Safari, vào Cài đặt trang web → Micrô → Cho phép. Nếu chưa được, kiểm tra Cài đặt iPhone → Quyền riêng tư & Bảo mật → Micrô.':'Hãy cho phép NearLove dùng micrô trong cài đặt ứng dụng hoặc trình duyệt.')
    if(androidVoice)voiceNote.append(deckButton('Mở cài đặt NearLove',()=>prompt('NL_APP_SETTINGS'),'softAction'))
   }else voiceFail(v,e.name==='NotFoundError'?'Không tìm thấy micrô trên thiết bị.':e.name==='NotReadableError'||e.message==='busy'?'Micrô đang bận. Hãy kết thúc cuộc gọi hoặc bản ghi khác rồi thử lại.':'Không thể bắt đầu ghi. Hãy kiểm tra quyền truy cập micrô trên thiết bị.')
+  if(!androidVoice)selectFile(v)
  }
 }
 $('voiceStop').onclick=stopVoice
@@ -816,13 +1011,25 @@ $('voiceCancel').onclick=()=>voiceReset()
 $('voiceSend').onclick=async()=>{
  const v=voice
  if(!voiceCurrent(v)||!v.data||v.sending)return
+ if(!navigator.onLine){voiceNote.textContent='Mất kết nối. Bản ghi vẫn còn, hãy gửi lại khi có mạng.';return}
  v.sending=true;vp.pause()
  $('voiceSend').disabled=$('voiceCancel').disabled=true;voiceNote.textContent='Đang gửi tin nhắn thoại…'
  try{
-  const q=await s.from('private_messages').insert({sender_id:v.uid,recipient_id:v.peer,body:'Tin nhắn thoại',voice_data:v.data})
-  if(q.error)throw q.error
+  const payload={sender_id:v.uid,recipient_id:v.peer,body:'Tin nhắn thoại',voice_data:v.data}
+  if(crypto.randomUUID)v.messageId=v.messageId||crypto.randomUUID()
+  if(v.messageId)payload.id=v.messageId
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000)
+  let q
+  try{q=await s.from('private_messages').insert(payload).abortSignal(controller.signal)}
+  finally{clearTimeout(timer)}
+  if(q.error){
+   if(!voiceCurrent(v))return
+   if(q.error.code!=='23505'||!v.messageId)throw q.error
+   const existing=await s.from('private_messages').select('id').eq('id',v.messageId).eq('sender_id',v.uid).eq('recipient_id',v.peer).maybeSingle()
+   if(existing.error||existing.data?.id!==v.messageId)throw q.error
+  }
   if(!voiceCurrent(v))return
-  voiceReset('Đã gửi tin nhắn thoại')
+  voiceReset('Đã gửi tin nhắn thoại');clearTimeout(memoSentTimer);memoSentTimer=setTimeout(()=>{if(!voice&&voiceNote.textContent==='Đã gửi tin nhắn thoại')voiceNote.textContent=''},2500)
   await refreshPrivate()
   if(privateVersion===v.version)$('privateLog').scrollTop=$('privateLog').scrollHeight
  }catch(e){
@@ -831,7 +1038,7 @@ $('voiceSend').onclick=async()=>{
   voiceNote.textContent=e.code==='42501'?'Không thể gửi. Hãy kiểm tra trạng thái kết bạn.':'Chưa gửi được. Bạn có thể nhấn Gửi để thử lại.'
  }
 }
-$('privateChat').addEventListener('close',()=>voiceReset())
+$('privateChat').addEventListener('close',()=>{pauseMessages();voiceReset();$('privateLog').replaceChildren();nlRenderKey=''})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&voice?.stop&&!voice.blob)stopVoice()})
 
 
