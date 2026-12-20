@@ -100,7 +100,7 @@ if(!user){
    form.hidden=true;
    show('Đã xóa tài khoản NearLove.');
    try{
-    for(const prefix of ['nlGeoConsent:','nlGeoFilters:','nl11-ping:','nl11-show:','nl11-read:'])localStorage.removeItem(prefix+user.id);
+    for(const prefix of ['nlGeoConsent:','nlGeoFilters:','nl11-ping:','nl11-show:','nl11-read:','nl-skip:','nl-remind-profile:'])localStorage.removeItem(prefix+user.id);
     await s.auth.signOut({scope:'local'});
    }finally{localStorage.removeItem('sb-lletzvzveneccghbeynr-auth-token');}
   }catch{

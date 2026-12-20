@@ -1,4 +1,4 @@
-const invite='https://ngokimhoan94-lab.github.io/nearlove/?signup=1&v=12.3.0'
+const invite='https://ngokimhoan94-lab.github.io/nearlove/?signup=1&v=12.3.1'
 const android=location.hostname==='appassets.androidplatform.net'
 const $=id=>document.getElementById(id)
 const prompts=[
