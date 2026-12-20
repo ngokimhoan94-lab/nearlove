@@ -19,7 +19,7 @@ self.addEventListener('push',event=>{
  event.waitUntil(self.registration.showNotification('NearLove',{
   body:call?'Bạn có cuộc gọi đến':group?'Bạn có tin nhắn nhóm mới':'Bạn có tin nhắn mới',
   tag:call?'nearlove-call':group?'nearlove-group':'nearlove-message',
-  icon:'./icon-192.png',badge:'./icon-192.png',data:{kind}
+  icon:'./icon-192.png?v=1225',badge:'./nl-badge.png?v=1225',data:{kind}
  }))
 })
 self.addEventListener('notificationclick',event=>{
